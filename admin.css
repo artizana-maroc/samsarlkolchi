@@ -1,0 +1,35 @@
+/* Samsar Lekolchi — admin.css : styles du panneau /admin.html */
+.admin-main{max-width:920px;margin:0 auto;padding:2rem 1.2rem 3rem}
+.admin-main h1{font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.admin-intro{color:var(--muted);margin-bottom:1.4rem;max-width:65ch}
+.admin-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1.4rem}
+.admin-card h2{font-size:1.3rem;margin-bottom:.8rem}
+.admin-card h3{font-size:1.08rem;margin:1.4rem 0 .7rem}
+.admin-help{color:var(--muted);font-size:.92rem;margin-bottom:.8rem}
+.hidden{display:none!important}
+
+.security-note{background:#fff8e1;border:1px solid var(--gold);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1.1rem;font-size:.93rem}
+.security-note ul{margin:.5rem 0 0 1.1rem}
+.security-note li{padding:.15rem 0}
+
+.admin-form{display:grid;gap:.9rem}
+@media(min-width:700px){.admin-form{grid-template-columns:1fr 1fr}.admin-form .full{grid-column:1/-1}}
+.admin-form label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.93rem}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;font-weight:400}
+.admin-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.file-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.file-row input[type="file"]{border:0;padding:.3rem 0;width:auto}
+
+.status{margin-top:.8rem;font-weight:600;min-height:1.2em}
+.status.ok{color:var(--emerald)}
+.status.err{color:#b3261e}
+.status.info{color:var(--muted)}
+
+.table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.admin-table th,.admin-table td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:start;vertical-align:top}
+.admin-table th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.btn-small{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;font-size:.85rem;margin-inline-end:.35rem}
+.btn-small:hover{border-color:var(--gold-dark)}
+.btn-small.danger{color:#b3261e;border-color:#e5b4b0}
+.btn-small.danger:hover{background:#fdf0ef}

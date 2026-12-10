@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsar Lekolchi — سمسار لكلشي | Immobilier, Voitures & Services à Rissani, Merzouga, Erfoud — samsarlkolchi.com</title>
+<meta name="description" content="Samsar Lekolchi (سمسار لكلشي) sur samsarlkolchi.com : immobilier, voitures et services à Rissani, Merzouga et Erfoud. Contact direct par WhatsApp, commission du samsar protégée. Dépose ton annonce gratuitement.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samsar Lekolchi">
+<meta property="og:title" content="Samsar Lekolchi — سمسار لكلشي">
+<meta property="og:description" content="Immobilier, voitures et services à Rissani, Merzouga et Erfoud. Contact WhatsApp direct, commission protégée. samsarlkolchi.com">
+<meta property="og:url" content="https://samsarlkolchi.com/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://samsarlkolchi.com/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark">س</span>
+    <span class="brand-text">Samsar <strong>Lekolchi</strong><small>samsarlkolchi.com</small></span>
+  </a>
+  <nav class="nav">
+    <a href="#annonces" data-i18n="nav_listings">Annonces</a>
+    <a href="#fonctionnement" data-i18n="nav_how">Comment ça marche</a>
+    <a href="#pro" data-i18n="nav_pro">Pro</a>
+    <a class="nav-cta" href="#deposer" data-i18n="nav_post">Déposer une annonce</a>
+    <button id="langToggle" class="lang-toggle" type="button" aria-label="Changer de langue">عربي</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Rissani · Merzouga · Erfoud</p>
+    <h1><span data-i18n="hero_title">Samsar Lekolchi — tout, en un seul endroit</span><span class="hero-ar">سمسار لكلشي</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures et services à Rissani, Merzouga et Erfoud. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#annonces" data-i18n="hero_cta_browse">Voir les annonces</a>
+      <a class="btn btn-ghost" href="#deposer" data-i18n="hero_cta_post">Déposer gratuitement</a>
+    </div>
+    <div class="hero-cats">
+      <a href="#annonces" data-cat-link="immobilier"><span class="cat-dot"></span><span data-i18n="cat_immobilier">Immobilier</span></a>
+      <a href="#annonces" data-cat-link="voitures"><span class="cat-dot"></span><span data-i18n="cat_voitures">Voitures</span></a>
+      <a href="#annonces" data-cat-link="services"><span class="cat-dot"></span><span data-i18n="cat_services">Services</span></a>
+    </div>
+  </section>
+
+  <!-- SEARCH / LISTINGS -->
+  <section id="annonces" class="section">
+    <h2 data-i18n="listings_title">Les annonces</h2>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Rechercher… (ex. appartement, voiture, plombier)" data-i18n-ph="search_ph">
+      <select id="cityFilter" aria-label="Ville">
+        <option value="all" data-i18n="city_all">Toutes les villes</option>
+        <option value="Rissani">Rissani</option>
+        <option value="Merzouga">Merzouga</option>
+        <option value="Erfoud">Erfoud</option>
+      </select>
+      <div class="cat-filters" role="group" aria-label="Catégorie">
+        <button type="button" class="chip active" data-cat="all" data-i18n="cat_all">Tout</button>
+        <button type="button" class="chip" data-cat="immobilier" data-i18n="cat_immobilier">Immobilier</button>
+        <button type="button" class="chip" data-cat="voitures" data-i18n="cat_voitures">Voitures</button>
+        <button type="button" class="chip" data-cat="services" data-i18n="cat_services">Services</button>
+      </div>
+    </div>
+    <div id="listingsGrid" class="grid"></div>
+    <div id="emptyState" class="empty-state">
+      <h3 data-i18n="empty_title">Les premières annonces arrivent</h3>
+      <p data-i18n="empty_text">La plateforme ouvre à Rissani, Merzouga et Erfoud. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.</p>
+      <a class="btn btn-gold" href="#deposer" data-i18n="empty_cta">Déposer mon annonce gratuitement</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="fonctionnement" class="section alt">
+    <h2 data-i18n="how_title">Comment ça marche</h2>
+    <div class="steps">
+      <article><span class="step-n">1</span><h3 data-i18n="how1_t">Tu déposes</h3><p data-i18n="how1_p">Remplis le formulaire en bas de page : catégorie, ville, prix, photos. Ton annonce part directement sur le WhatsApp de la plateforme pour validation.</p></article>
+      <article><span class="step-n">2</span><h3 data-i18n="how2_t">Le client te contacte</h3><p data-i18n="how2_p">Chaque annonce a son propre bouton WhatsApp : le client parle directement avec le vendeur ou l'artisan, sans passer par un bureau.</p></article>
+      <article><span class="step-n">3</span><h3 data-i18n="how3_t">La commission est protégée</h3><p data-i18n="how3_p">Le samsar qui a amené le client est enregistré. Sa commission est tracée et respectée — c'est la règle de la maison.</p></article>
+    </div>
+    <div class="protect">
+      <h3 data-i18n="protect_t">« J'ai amené ce client » — la commission protégée</h3>
+      <p data-i18n="protect_p">Tu es samsar et tu présentes un client pour une annonce ? Déclare-le : la plateforme enregistre que ce client vient de toi. Si l'affaire se conclut, ta commission est due et prouvée — fini les clients « oubliés » et les commissions qui disparaissent.</p>
+    </div>
+  </section>
+
+  <!-- PRO -->
+  <section id="pro" class="section">
+    <div class="pro-card">
+      <p class="pro-eyebrow" data-i18n="pro_eyebrow">Pour les professionnels</p>
+      <h2>Samsar Lekolchi <span>Pro</span></h2>
+      <p class="pro-price"><strong>199 DH</strong> <span data-i18n="pro_per">/ mois</span></p>
+      <ul>
+        <li data-i18n="pro_f1">Annonces illimitées</li>
+        <li data-i18n="pro_f2">Annonces mises en avant dans les résultats</li>
+        <li data-i18n="pro_f3">Suivi de tes clients et de tes commissions</li>
+        <li data-i18n="pro_f4">Badge professionnel de confiance</li>
+      </ul>
+      <a class="btn btn-gold" id="proWhatsapp" href="#" target="_blank" rel="noopener" data-i18n="pro_cta">Je veux l'offre Pro sur WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- POST A LISTING -->
+  <section id="deposer" class="section alt">
+    <h2 data-i18n="form_title">Déposer une annonce — gratuit</h2>
+    <p class="form-intro" data-i18n="form_intro">Remplis ce formulaire : il s'ouvrira dans WhatsApp avec ton annonce déjà écrite, prête à envoyer à la plateforme.</p>
+    <form id="postForm" class="post-form">
+      <label><span data-i18n="f_cat">Catégorie</span>
+        <select id="fCategory" required>
+          <option value="Immobilier" data-i18n="cat_immobilier">Immobilier</option>
+          <option value="Voitures" data-i18n="cat_voitures">Voitures</option>
+          <option value="Services" data-i18n="cat_services">Services</option>
+        </select></label>
+      <label><span data-i18n="f_city">Ville</span>
+        <select id="fCity" required>
+          <option>Rissani</option><option>Merzouga</option><option>Erfoud</option>
+        </select></label>
+      <label><span data-i18n="f_title">Titre de l'annonce</span>
+        <input id="fTitle" type="text" required maxlength="90" placeholder="Ex. Maison 3 chambres à louer"></label>
+      <label><span data-i18n="f_price">Prix</span>
+        <input id="fPrice" type="text" required maxlength="40" placeholder="Ex. 2 500 DH / mois"></label>
+      <label><span data-i18n="f_phone">Ton numéro WhatsApp</span>
+        <input id="fPhone" type="tel" required maxlength="20" placeholder="06 XX XX XX XX"></label>
+      <label class="full"><span data-i18n="f_desc">Description</span>
+        <textarea id="fDesc" rows="4" maxlength="600" placeholder="Décris le bien, la voiture ou le service…"></textarea></label>
+      <button class="btn btn-gold full" type="submit" data-i18n="f_submit">Envoyer via WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-brand">Samsar Lekolchi · سمسار لكلشي</p>
+  <p><a href="https://samsarlkolchi.com/">samsarlkolchi.com</a> — <span data-i18n="footer_line">Immobilier, voitures et services à Rissani, Merzouga et Erfoud.</span></p>
+  <p class="footer-small" data-i18n="footer_small">Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.</p>
+  <p class="footer-small"><a href="admin.html">Administration</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

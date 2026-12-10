@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration — Samsar Lekolchi | samsarlkolchi.com</title>
+<meta name="description" content="Panneau d'administration de Samsar Lekolchi : ajouter, modifier et supprimer les annonces du site samsarlkolchi.com.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">س</span>
+    <span class="brand-text">Samsar <strong>Lekolchi</strong><small>Administration</small></span>
+  </a>
+  <nav class="nav">
+    <a href="index.html">Voir le site</a>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <h1>Administration des annonces</h1>
+  <p class="admin-intro">Ici, tu peux <strong>ajouter, modifier ou supprimer</strong> les annonces de
+  <a href="https://samsarlkolchi.com/">samsarlkolchi.com</a> toi-même, sans toucher au code.
+  Les annonces sont enregistrées dans le fichier <code>listings.json</code> de ton dépôt GitHub.</p>
+
+  <!-- ================= CONNEXION GITHUB ================= -->
+  <section class="admin-card" id="loginCard">
+    <h2>1. Connexion à GitHub</h2>
+    <div class="security-note">
+      <strong>Sécurité — lis bien :</strong>
+      <ul>
+        <li>Cette page est publique, mais elle ne sert à <strong>rien sans ton jeton (token) GitHub personnel</strong> : personne d'autre ne peut modifier tes annonces.</li>
+        <li>Ton jeton est enregistré <strong>uniquement dans le navigateur de cet appareil</strong> (localStorage). Il n'est <strong>jamais</strong> écrit dans un fichier du site, jamais envoyé ailleurs qu'à GitHub.</li>
+        <li>Utilise un jeton <strong>fine-grained</strong> limité à <strong>un seul dépôt</strong> (<code>samsarlkolchi</code>) avec la seule permission <strong>Contents : Read and write</strong>. Voir le README pour le créer.</li>
+        <li>Ne te connecte pas depuis un ordinateur partagé. Sur un nouvel appareil, tu devras ressaisir le jeton.</li>
+      </ul>
+    </div>
+    <form id="loginForm" class="admin-form">
+      <label>Propriétaire GitHub (owner)
+        <input id="ghOwner" type="text" value="artizana-maroc" autocomplete="off" required>
+      </label>
+      <label>Dépôt (repo)
+        <input id="ghRepo" type="text" value="samsarlkolchi" autocomplete="off" required>
+      </label>
+      <label>Branche
+        <input id="ghBranch" type="text" value="main" autocomplete="off" required>
+      </label>
+      <label class="full">Jeton d'accès personnel GitHub (Personal Access Token)
+        <input id="ghToken" type="password" placeholder="Colle ton jeton fine-grained ici" autocomplete="off" required>
+      </label>
+      <div class="full admin-actions">
+        <button class="btn btn-gold" type="submit">Se connecter</button>
+        <button class="btn btn-ghost" type="button" id="forgetTokenBtn">Effacer le jeton de cet appareil</button>
+      </div>
+    </form>
+    <p id="loginStatus" class="status" role="status"></p>
+  </section>
+
+  <!-- ================= GESTION DES ANNONCES ================= -->
+  <section class="admin-card hidden" id="crudCard">
+    <h2>2. Tes annonces</h2>
+    <p class="admin-help">Modifier ou supprimer une annonce change d'abord la liste ci-dessous.
+    Rien n'est publié tant que tu n'as pas cliqué sur <strong>« Enregistrer sur le site »</strong> à l'étape 3.</p>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Titre</th><th>Catégorie</th><th>Ville</th><th>Prix</th><th>Actions</th></tr></thead>
+        <tbody id="listingsBody"></tbody>
+      </table>
+      <p id="noListings" class="admin-help hidden">Aucune annonce pour le moment. Ajoute la première avec le formulaire ci-dessous.</p>
+    </div>
+
+    <h3 id="formHeading">Ajouter une annonce</h3>
+    <form id="listingForm" class="admin-form">
+      <label>Catégorie
+        <select id="lCategory" required>
+          <option value="immobilier">Immobilier</option>
+          <option value="voitures">Voitures</option>
+          <option value="services">Services</option>
+        </select>
+      </label>
+      <label>Ville
+        <select id="lCity" required>
+          <option>Rissani</option>
+          <option>Merzouga</option>
+          <option>Erfoud</option>
+        </select>
+      </label>
+      <label class="full">Titre
+        <input id="lTitle" type="text" maxlength="90" placeholder="Ex. Maison 3 chambres à louer" required>
+      </label>
+      <label>Prix (texte libre)
+        <input id="lPrice" type="text" maxlength="40" placeholder="Ex. 2 500 DH / mois" required>
+      </label>
+      <label>WhatsApp du vendeur (format international, sans +)
+        <input id="lWhatsapp" type="tel" maxlength="20" placeholder="Ex. 2126XXXXXXXX" required>
+      </label>
+      <label class="full">Description
+        <textarea id="lDescription" rows="4" maxlength="600" placeholder="Description courte et honnête…"></textarea>
+      </label>
+      <label class="full">Photo — adresse (URL) de l'image
+        <input id="lPhoto" type="text" maxlength="500" placeholder="https://… ou laisse vide, ou envoie une photo ci-dessous">
+      </label>
+      <label class="full">…ou envoyer une photo depuis ton appareil (elle sera rangée dans le dossier images/ du dépôt)
+        <span class="file-row">
+          <input id="lPhotoFile" type="file" accept="image/*">
+          <button class="btn btn-ghost" type="button" id="uploadPhotoBtn">Envoyer la photo</button>
+        </span>
+        <small class="admin-help">Taille conseillée : moins de 2 Mo. L'envoi de la photo se fait tout de suite (avant même l'enregistrement des annonces).</small>
+      </label>
+      <div class="full admin-actions">
+        <button class="btn btn-gold" type="submit" id="addUpdateBtn">Ajouter l'annonce à la liste</button>
+        <button class="btn btn-ghost hidden" type="button" id="cancelEditBtn">Annuler l'édition</button>
+      </div>
+    </form>
+    <p id="formStatus" class="status" role="status"></p>
+
+    <h2>3. Publier</h2>
+    <div class="admin-actions">
+      <button class="btn btn-gold" type="button" id="saveBtn">Enregistrer sur le site</button>
+      <button class="btn btn-ghost" type="button" id="reloadBtn">Recharger les données</button>
+    </div>
+    <p id="saveStatus" class="status" role="status"></p>
+    <p class="admin-help">Après un enregistrement réussi, le site se met à jour dans 1 à 2 minutes (GitHub Pages).</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-brand">Samsar Lekolchi · سمسار لكلشي</p>
+  <p><a href="index.html">Retour au site</a> — <a href="https://samsarlkolchi.com/">samsarlkolchi.com</a></p>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>
