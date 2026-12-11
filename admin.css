@@ -50,3 +50,11 @@
 .btn-small.approve:hover{background:var(--emerald-dark)}
 .btn-small:disabled{opacity:.55;cursor:wait}
 @media(max-width:560px){.listing-row{flex-direction:column}.listing-thumb{width:100%;height:180px}}
+
+/* v4 premium touch */
+.admin-main h1{font-family:var(--serif);font-weight:600;color:var(--emerald-900)}
+.admin-card{border-radius:var(--radius-lg);position:relative;overflow:hidden}
+.admin-card::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--gold),var(--emerald))}
+.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.listing-row{border-radius:16px;background:var(--card)}
+.btn-small.approve{background:linear-gradient(145deg,var(--emerald),var(--emerald-900));border-color:var(--emerald-900)}

@@ -10,18 +10,26 @@
 <meta property="og:title" content="Samsar Lekolchi — سمسار لكلشي">
 <meta property="og:description" content="Immobilier, voitures, services, emploi… tout, partout au Maroc. Contact WhatsApp direct, commission protégée. samsarlkolchi.com">
 <meta property="og:url" content="https://samsarlkolchi.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://samsarlkolchi.com/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06231b">
 <link rel="canonical" href="https://samsarlkolchi.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306231b' stroke='%23c9a227' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c766' font-family='serif'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#top">
+  <a class="brand" href="#top" aria-label="Samsar Lekolchi">
     <span class="brand-mark">س</span>
     <span class="brand-text">Samsar <strong>Lekolchi</strong><small>samsarlkolchi.com</small></span>
   </a>
   <nav class="nav">
     <a href="#annonces" data-i18n="nav_listings">Annonces</a>
+    <a href="#categories" data-i18n="nav_cats">Catégories</a>
     <a href="#fonctionnement" data-i18n="nav_how">Comment ça marche</a>
     <a href="#pro" data-i18n="nav_pro">Pro</a>
     <a class="nav-cta" href="#deposer" data-i18n="nav_post">Déposer une annonce</a>
@@ -30,38 +38,94 @@
 </header>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero">
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Partout au Maroc</p>
-    <h1><span data-i18n="hero_title">Samsar Lekolchi — tout, en un seul endroit</span><span class="hero-ar">سمسار لكلشي</span></h1>
-    <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures, services, emploi… tout, partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="#annonces" data-i18n="hero_cta_browse">Voir les annonces</a>
-      <a class="btn btn-ghost" href="#deposer" data-i18n="hero_cta_post">Déposer gratuitement</a>
-    </div>
-    <div class="hero-cats">
-      <a href="#annonces" data-cat-link="immobilier"><span class="cat-dot"></span><span data-i18n="cat_immobilier">Immobilier</span></a>
-      <a href="#annonces" data-cat-link="voitures"><span class="cat-dot"></span><span data-i18n="cat_voitures">Voitures</span></a>
-      <a href="#annonces" data-cat-link="services"><span class="cat-dot"></span><span data-i18n="cat_services">Services</span></a>
-      <a href="#annonces" data-cat-link="emploi"><span class="cat-dot"></span><span data-i18n="cat_emploi">Emploi</span></a>
-      <a href="#annonces" data-cat-link="electronique"><span class="cat-dot"></span><span data-i18n="cat_electronique">Électronique & Téléphones</span></a>
-      <a href="#annonces" data-cat-link="maison"><span class="cat-dot"></span><span data-i18n="cat_maison">Meubles & Maison</span></a>
-      <a href="#annonces" data-cat-link="mariage"><span class="cat-dot"></span><span data-i18n="cat_mariage">Mariage & Fêtes</span></a>
-      <a href="#annonces" data-cat-link="animaux"><span class="cat-dot"></span><span data-i18n="cat_animaux">Animaux</span></a>
-      <a href="#annonces" data-cat-link="agriculture"><span class="cat-dot"></span><span data-i18n="cat_agriculture">Agriculture</span></a>
-      <a href="#annonces" data-cat-link="mode"><span class="cat-dot"></span><span data-i18n="cat_mode">Vêtements & Mode</span></a>
-      <a href="#annonces" data-cat-link="autre"><span class="cat-dot"></span><span data-i18n="cat_autre">Autre</span></a>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="hero-logo" aria-hidden="true">س</span>
+      <p class="hero-eyebrow"><span class="rule"></span><span data-i18n="hero_eyebrow">Partout au Maroc</span><span class="rule"></span></p>
+      <h1><span class="hero-ar">سمسار لكلشي</span><span class="hero-tagline" data-i18n="hero_tagline">Tout se vend. Partout au Maroc.</span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures, services, emploi… tout, partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
+      <form class="hero-search" id="heroSearchForm" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="heroSearch" type="search" placeholder="Rechercher… (ex. appartement, voiture, plombier)" data-i18n-ph="search_ph" aria-label="Recherche">
+        <button type="submit" data-i18n="hero_search_btn">Chercher</button>
+      </form>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#annonces" data-i18n="hero_cta_browse">Voir les annonces</a>
+        <a class="btn btn-glass" href="#deposer" data-i18n="hero_cta_post">Déposer gratuitement</a>
+      </div>
+      <div class="hero-cats">
+        <a href="#annonces" data-cat-link="immobilier"><span data-i18n="cat_immobilier">Immobilier</span></a>
+        <a href="#annonces" data-cat-link="voitures"><span data-i18n="cat_voitures">Voitures</span></a>
+        <a href="#annonces" data-cat-link="services"><span data-i18n="cat_services">Services</span></a>
+        <a href="#annonces" data-cat-link="emploi"><span data-i18n="cat_emploi">Emploi</span></a>
+        <a href="#annonces" data-cat-link="electronique"><span data-i18n="cat_electronique">Électronique &amp; Téléphones</span></a>
+        <a href="#annonces" data-cat-link="maison"><span data-i18n="cat_maison">Meubles &amp; Maison</span></a>
+        <a href="#annonces" data-cat-link="mariage"><span data-i18n="cat_mariage">Mariage &amp; Fêtes</span></a>
+        <a href="#annonces" data-cat-link="animaux"><span data-i18n="cat_animaux">Animaux</span></a>
+        <a href="#annonces" data-cat-link="agriculture"><span data-i18n="cat_agriculture">Agriculture</span></a>
+        <a href="#annonces" data-cat-link="mode"><span data-i18n="cat_mode">Vêtements &amp; Mode</span></a>
+        <a href="#annonces" data-cat-link="autre"><span data-i18n="cat_autre">Autre</span></a>
+      </div>
     </div>
   </section>
 
-  <!-- SEARCH / LISTINGS -->
-  <section id="annonces" class="section">
-    <h2 data-i18n="listings_title">Les annonces</h2>
-    <div class="filters">
-      <input id="searchInput" type="search" placeholder="Rechercher… (ex. appartement, voiture, plombier)" data-i18n-ph="search_ph">
+  <section class="trust-band" aria-label="Nos engagements">
+    <div class="trust-inner">
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><strong data-i18n="trust1_t">Partout au Maroc</strong><span data-i18n="trust1_p">De Tanger à Dakhla, toutes les villes</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>
+        <div><strong data-i18n="trust2_t">Validation avant publication</strong><span data-i18n="trust2_p">Chaque annonce est vérifiée par la plateforme</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <div><strong data-i18n="trust3_t">Contact WhatsApp direct</strong><span data-i18n="trust3_p">Tu parles au vendeur, sans intermédiaire</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 3.9 0 1.2-1.3 2-3 2-1.3 0-2.5-.5-3.2-1.3"/></svg>
+        <div><strong data-i18n="trust4_t">Commission protégée</strong><span data-i18n="trust4_p">Le samsar qui amène le client est enregistré</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="cats_eyebrow">Tout doit être dedans</p>
+      <h2 data-i18n="cats_title">Explore les catégories</h2>
+      <p class="section-sub" data-i18n="cats_sub">Une seule plateforme pour tout vendre et tout trouver, dans tout le Maroc.</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="#annonces" data-cat-link="immobilier"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="cat-name" data-i18n="cat_immobilier">Immobilier</span><span class="cat-ar">العقارات</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="voitures"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5 5.6 10A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16.5"/><path d="M3.5 16.5h17v3h-2.2M3.5 19.5h2.2"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M9.1 18h5.8"/></svg></span><span class="cat-name" data-i18n="cat_voitures">Voitures</span><span class="cat-ar">السيارات</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="services"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-2.8 2.8 1 2.4 2.4 1a4 4 0 0 1-5.2 4.4L8 21a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1 2-4Z"/></svg></span><span class="cat-name" data-i18n="cat_services">Services</span><span class="cat-ar">الخدمات</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="emploi"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M3 13h18"/></svg></span><span class="cat-name" data-i18n="cat_emploi">Emploi</span><span class="cat-ar">الشغل</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="electronique"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="cat-name" data-i18n="cat_electronique">Électronique &amp; Téléphones</span><span class="cat-ar">الإلكترونيك والهواتف</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="maison"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13.5A1.8 1.8 0 0 1 6.6 13v1.5h10.8V13A1.8 1.8 0 0 1 21 13.5v3A1.5 1.5 0 0 1 19.5 18h-15A1.5 1.5 0 0 1 3 16.5v-3Z"/><path d="M5.5 21v-3M18.5 21v-3"/></svg></span><span class="cat-name" data-i18n="cat_maison">Meubles &amp; Maison</span><span class="cat-ar">الأثاث والدار</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="mariage"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="5.5"/><circle cx="15" cy="15" r="5.5"/><path d="m12 3 2 3h-4l2-3Z"/></svg></span><span class="cat-name" data-i18n="cat_mariage">Mariage &amp; Fêtes</span><span class="cat-ar">العرس والحفلات</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="animaux"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="6" r="1.9"/><circle cx="14.5" cy="6" r="1.9"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11.5c3 0 5.5 2.4 5.5 5 0 1.8-1.4 3-3.2 3-1 0-1.5-.4-2.3-.4s-1.3.4-2.3.4c-1.8 0-3.2-1.2-3.2-3 0-2.6 2.5-5 5.5-5Z"/></svg></span><span class="cat-name" data-i18n="cat_animaux">Animaux</span><span class="cat-ar">الحيوانات</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="agriculture"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 6.5 7 6ZM12 10c0-3.5 2.8-6 7-6 0 4.2-2.5 6.5-7 6Z"/></svg></span><span class="cat-name" data-i18n="cat_agriculture">Agriculture</span><span class="cat-ar">الفلاحة</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="mode"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 7l2 3.5L8 9.5V20h8V9.5l2 1L20 7l-4.5-3a3.5 3.5 0 0 1-7 0Z"/></svg></span><span class="cat-name" data-i18n="cat_mode">Vêtements &amp; Mode</span><span class="cat-ar">الملابس والموضة</span></a>
+      <a class="cat-card reveal" href="#annonces" data-cat-link="autre"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></span><span class="cat-name" data-i18n="cat_autre">Autre</span><span class="cat-ar">أخرى</span></a>
+      <a class="cat-card cat-card-cta reveal" href="#deposer"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="cat-name" data-i18n="nav_post">Déposer une annonce</span><span class="cat-ar" data-i18n="free_word">Gratuit</span></a>
+    </div>
+  </section>
+
+  <section id="annonces" class="section section-listings">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="listings_eyebrow">Le souk, en ligne</p>
+      <h2 data-i18n="listings_title">Les annonces</h2>
+      <p class="section-sub" data-i18n="listings_sub">Chaque annonce est validée avant publication. Contact direct avec le vendeur sur WhatsApp.</p>
+    </div>
+    <div class="filters reveal">
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Rechercher… (ex. appartement, voiture, plombier)" data-i18n-ph="search_ph">
+      </div>
       <select id="cityFilter" aria-label="Ville">
         <option value="all" data-i18n="city_all">Toutes les villes</option>
-        <!-- options ville ajoutées dynamiquement par app.js selon les annonces publiées -->
       </select>
       <div class="cat-filters" role="group" aria-label="Catégorie">
         <button type="button" class="chip active" data-cat="all" data-i18n="cat_all">Tout</button>
@@ -69,95 +133,97 @@
         <button type="button" class="chip" data-cat="voitures" data-i18n="cat_voitures">Voitures</button>
         <button type="button" class="chip" data-cat="services" data-i18n="cat_services">Services</button>
         <button type="button" class="chip" data-cat="emploi" data-i18n="cat_emploi">Emploi</button>
-        <button type="button" class="chip" data-cat="electronique" data-i18n="cat_electronique">Électronique & Téléphones</button>
-        <button type="button" class="chip" data-cat="maison" data-i18n="cat_maison">Meubles & Maison</button>
-        <button type="button" class="chip" data-cat="mariage" data-i18n="cat_mariage">Mariage & Fêtes</button>
+        <button type="button" class="chip" data-cat="electronique" data-i18n="cat_electronique">Électronique &amp; Téléphones</button>
+        <button type="button" class="chip" data-cat="maison" data-i18n="cat_maison">Meubles &amp; Maison</button>
+        <button type="button" class="chip" data-cat="mariage" data-i18n="cat_mariage">Mariage &amp; Fêtes</button>
         <button type="button" class="chip" data-cat="animaux" data-i18n="cat_animaux">Animaux</button>
         <button type="button" class="chip" data-cat="agriculture" data-i18n="cat_agriculture">Agriculture</button>
-        <button type="button" class="chip" data-cat="mode" data-i18n="cat_mode">Vêtements & Mode</button>
+        <button type="button" class="chip" data-cat="mode" data-i18n="cat_mode">Vêtements &amp; Mode</button>
         <button type="button" class="chip" data-cat="autre" data-i18n="cat_autre">Autre</button>
       </div>
     </div>
+    <div id="skeletonGrid" class="grid skeleton-grid" aria-hidden="true">
+      <div class="skeleton-card"><div class="sk sk-photo"></div><div class="sk-body"><div class="sk sk-line w40"></div><div class="sk sk-line w80"></div><div class="sk sk-line w60"></div><div class="sk sk-btn"></div></div></div>
+      <div class="skeleton-card"><div class="sk sk-photo"></div><div class="sk-body"><div class="sk sk-line w40"></div><div class="sk sk-line w80"></div><div class="sk sk-line w60"></div><div class="sk sk-btn"></div></div></div>
+      <div class="skeleton-card"><div class="sk sk-photo"></div><div class="sk-body"><div class="sk sk-line w40"></div><div class="sk sk-line w80"></div><div class="sk sk-line w60"></div><div class="sk sk-btn"></div></div></div>
+    </div>
     <div id="listingsGrid" class="grid"></div>
-    <div id="emptyState" class="empty-state">
+    <div id="emptyState" class="empty-state hidden">
+      <span class="empty-mark" aria-hidden="true">س</span>
       <h3 data-i18n="empty_title">Les premières annonces arrivent</h3>
       <p data-i18n="empty_text">La plateforme ouvre partout au Maroc. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.</p>
       <a class="btn btn-gold" href="#deposer" data-i18n="empty_cta">Déposer mon annonce gratuitement</a>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
   <section id="fonctionnement" class="section alt">
-    <h2 data-i18n="how_title">Comment ça marche</h2>
-    <div class="steps">
-      <article><span class="step-n">1</span><h3 data-i18n="how1_t">Tu déposes</h3><p data-i18n="how1_p">Remplis le formulaire en bas de page : catégorie, ville, prix, photos. Ton annonce arrive directement à la plateforme et elle est publiée après validation.</p></article>
-      <article><span class="step-n">2</span><h3 data-i18n="how2_t">Le client te contacte</h3><p data-i18n="how2_p">Chaque annonce a son propre bouton WhatsApp : le client parle directement avec le vendeur ou l'artisan, sans passer par un bureau.</p></article>
-      <article><span class="step-n">3</span><h3 data-i18n="how3_t">La commission est protégée</h3><p data-i18n="how3_p">Le samsar qui a amené le client est enregistré. Sa commission est tracée et respectée — c'est la règle de la maison.</p></article>
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="how_eyebrow">Simple comme au souk</p>
+      <h2 data-i18n="how_title">Comment ça marche</h2>
     </div>
-    <div class="protect">
-      <h3 data-i18n="protect_t">« J'ai amené ce client » — la commission protégée</h3>
-      <p data-i18n="protect_p">Tu es samsar et tu présentes un client pour une annonce ? Déclare-le : la plateforme enregistre que ce client vient de toi. Si l'affaire se conclut, ta commission est due et prouvée — fini les clients « oubliés » et les commissions qui disparaissent.</p>
+    <div class="how-layout">
+      <div class="steps">
+        <article class="reveal"><span class="step-n">01</span><h3 data-i18n="how1_t">Tu déposes</h3><p data-i18n="how1_p">Remplis le formulaire en bas de page : catégorie, ville, prix et photo. Ton annonce arrive directement à la plateforme et elle est publiée après validation.</p></article>
+        <article class="reveal"><span class="step-n">02</span><h3 data-i18n="how2_t">Le client te contacte</h3><p data-i18n="how2_p">Chaque annonce a son propre bouton WhatsApp : le client parle directement avec le vendeur ou l'artisan, sans passer par un bureau.</p></article>
+        <article class="reveal"><span class="step-n">03</span><h3 data-i18n="how3_t">La commission est protégée</h3><p data-i18n="how3_p">Le samsar qui a amené le client est enregistré. Sa commission est tracée et respectée — c'est la règle de la maison.</p></article>
+      </div>
+      <figure class="how-photo reveal">
+        <img src="assets/merchant.jpg" alt="" loading="lazy">
+        <figcaption data-i18n="how_caption">Le samsar d'hier, la plateforme d'aujourd'hui.</figcaption>
+      </figure>
     </div>
-  </section>
-
-  <!-- PRO -->
-  <section id="pro" class="section">
-    <div class="pro-card">
-      <p class="pro-eyebrow" data-i18n="pro_eyebrow">Pour les professionnels</p>
-      <h2>Samsar Lekolchi <span>Pro</span></h2>
-      <p class="pro-price"><strong>199 DH</strong> <span data-i18n="pro_per">/ mois</span></p>
-      <ul>
-        <li data-i18n="pro_f1">Annonces illimitées</li>
-        <li data-i18n="pro_f2">Annonces mises en avant dans les résultats</li>
-        <li data-i18n="pro_f3">Suivi de tes clients et de tes commissions</li>
-        <li data-i18n="pro_f4">Badge professionnel de confiance</li>
-      </ul>
-      <a class="btn btn-gold" id="proWhatsapp" href="#" target="_blank" rel="noopener" data-i18n="pro_cta">Je veux l'offre Pro sur WhatsApp</a>
+    <div class="protect reveal">
+      <span class="protect-mark" aria-hidden="true">س</span>
+      <div>
+        <h3 data-i18n="protect_t">« J'ai amené ce client » — la commission protégée</h3>
+        <p data-i18n="protect_p">Tu es samsar et tu présentes un client pour une annonce ? Déclare-le : la plateforme enregistre que ce client vient de toi. Si l'affaire se conclut, ta commission est due et prouvée — fini les clients « oubliés » et les commissions qui disparaissent.</p>
+      </div>
     </div>
   </section>
 
-  <!-- POST A LISTING -->
+  <section id="pro" class="section section-pro">
+    <div class="pro-card reveal">
+      <div class="pro-bg" aria-hidden="true"></div>
+      <div class="pro-content">
+        <p class="pro-eyebrow" data-i18n="pro_eyebrow">Pour les professionnels</p>
+        <h2>Samsar Lekolchi <span>Pro</span></h2>
+        <p class="pro-price"><strong>199 DH</strong> <span data-i18n="pro_per">/ mois</span></p>
+        <ul>
+          <li data-i18n="pro_f1">Annonces illimitées</li>
+          <li data-i18n="pro_f2">Annonces mises en avant dans les résultats</li>
+          <li data-i18n="pro_f3">Suivi de tes clients et de tes commissions</li>
+          <li data-i18n="pro_f4">Badge professionnel de confiance</li>
+        </ul>
+        <a class="btn btn-gold btn-large" id="proWhatsapp" href="#" target="_blank" rel="noopener" data-i18n="pro_cta">Je veux l'offre Pro sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
   <section id="deposer" class="section alt">
-    <h2 data-i18n="form_title">Déposer une annonce — gratuit</h2>
-    <p class="form-intro" data-i18n="form_intro">Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.</p>
-    <form id="postForm" class="post-form">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="form_eyebrow">À toi de vendre</p>
+      <h2 data-i18n="form_title">Déposer une annonce — gratuit</h2>
+      <p class="section-sub" data-i18n="form_intro">Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.</p>
+    </div>
+    <form id="postForm" class="post-form reveal">
       <label><span data-i18n="f_cat">Catégorie</span>
         <select id="fCategory" required>
           <option value="immobilier" data-i18n="cat_immobilier">Immobilier</option>
           <option value="voitures" data-i18n="cat_voitures">Voitures</option>
           <option value="services" data-i18n="cat_services">Services</option>
           <option value="emploi" data-i18n="cat_emploi">Emploi</option>
-          <option value="electronique" data-i18n="cat_electronique">Électronique & Téléphones</option>
-          <option value="maison" data-i18n="cat_maison">Meubles & Maison</option>
-          <option value="mariage" data-i18n="cat_mariage">Mariage & Fêtes</option>
+          <option value="electronique" data-i18n="cat_electronique">Électronique &amp; Téléphones</option>
+          <option value="maison" data-i18n="cat_maison">Meubles &amp; Maison</option>
+          <option value="mariage" data-i18n="cat_mariage">Mariage &amp; Fêtes</option>
           <option value="animaux" data-i18n="cat_animaux">Animaux</option>
           <option value="agriculture" data-i18n="cat_agriculture">Agriculture</option>
-          <option value="mode" data-i18n="cat_mode">Vêtements & Mode</option>
+          <option value="mode" data-i18n="cat_mode">Vêtements &amp; Mode</option>
           <option value="autre" data-i18n="cat_autre">Autre</option>
         </select></label>
       <label><span data-i18n="f_city">Ville</span>
         <input id="fCity" type="text" required maxlength="60" list="citySuggestions" autocomplete="off" placeholder="Ex. Casablanca, Agadir, Rissani…" data-i18n-ph="f_city_ph">
         <datalist id="citySuggestions">
-          <option value="Casablanca"></option>
-          <option value="Rabat"></option>
-          <option value="Marrakech"></option>
-          <option value="Agadir"></option>
-          <option value="Tanger"></option>
-          <option value="Fès"></option>
-          <option value="Meknès"></option>
-          <option value="Oujda"></option>
-          <option value="Kénitra"></option>
-          <option value="Tétouan"></option>
-          <option value="Mohammedia"></option>
-          <option value="El Jadida"></option>
-          <option value="Béni Mellal"></option>
-          <option value="Errachidia"></option>
-          <option value="Rissani"></option>
-          <option value="Merzouga"></option>
-          <option value="Erfoud"></option>
-          <option value="Ouarzazate"></option>
-          <option value="Laâyoune"></option>
-          <option value="Dakhla"></option>
+          <option value="Casablanca"></option><option value="Rabat"></option><option value="Marrakech"></option><option value="Agadir"></option><option value="Tanger"></option><option value="Fès"></option><option value="Meknès"></option><option value="Oujda"></option><option value="Kénitra"></option><option value="Tétouan"></option><option value="Mohammedia"></option><option value="El Jadida"></option><option value="Béni Mellal"></option><option value="Errachidia"></option><option value="Rissani"></option><option value="Merzouga"></option><option value="Erfoud"></option><option value="Ouarzazate"></option><option value="Laâyoune"></option><option value="Dakhla"></option>
         </datalist></label>
       <label><span data-i18n="f_title">Titre de l'annonce</span>
         <input id="fTitle" type="text" required maxlength="90" placeholder="Ex. Maison 3 chambres à louer"></label>
@@ -167,23 +233,37 @@
         <input id="fPhone" type="tel" required maxlength="20" placeholder="06 XX XX XX XX"></label>
       <label class="full"><span data-i18n="f_desc">Description</span>
         <textarea id="fDesc" rows="4" maxlength="600" placeholder="Décris ton annonce…"></textarea></label>
-      <label class="full"><span data-i18n="f_photo">Photo de ton annonce</span>
+      <label class="full photo-field"><span data-i18n="f_photo">Photo de ton annonce</span>
         <input id="fPhoto" type="file" accept="image/*">
         <small class="form-help" data-i18n="f_photo_help">Ajoute une photo claire — les annonces avec photo se vendent beaucoup plus vite. (5 Mo maximum)</small>
         <img id="photoPreview" class="photo-preview hidden" alt="">
       </label>
-      <button class="btn btn-gold full" type="submit" id="postSubmit" data-i18n="f_submit">Envoyer mon annonce</button>
+      <button class="btn btn-gold btn-large full" type="submit" id="postSubmit" data-i18n="f_submit">Envoyer mon annonce</button>
       <p id="formStatus" class="form-status full" role="status"></p>
     </form>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p class="footer-brand">Samsar Lekolchi · سمسار لكلشي</p>
-  <p><a href="https://samsarlkolchi.com/">samsarlkolchi.com</a> — <span data-i18n="footer_line">Immobilier, voitures, services, emploi… tout, partout au Maroc.</span></p>
+  <span class="footer-logo" aria-hidden="true">س</span>
+  <p class="footer-brand">Samsar Lekolchi · <span class="footer-ar">سمسار لكلشي</span></p>
+  <p class="footer-tagline" data-i18n="hero_tagline">Tout se vend. Partout au Maroc.</p>
+  <nav class="footer-nav">
+    <a href="#annonces" data-i18n="nav_listings">Annonces</a>
+    <a href="#categories" data-i18n="nav_cats">Catégories</a>
+    <a href="#fonctionnement" data-i18n="nav_how">Comment ça marche</a>
+    <a href="#pro" data-i18n="nav_pro">Pro</a>
+    <a href="#deposer" data-i18n="nav_post">Déposer une annonce</a>
+  </nav>
+  <p><a class="footer-domain" href="https://samsarlkolchi.com/">samsarlkolchi.com</a> — <span data-i18n="footer_line">Immobilier, voitures, services, emploi… tout, partout au Maroc.</span></p>
   <p class="footer-small" data-i18n="footer_small">Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.</p>
   <p class="footer-small"><a href="admin.html">Administration</a></p>
 </footer>
+
+<a class="fab-post" href="#deposer" aria-label="Déposer une annonce">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  <span data-i18n="nav_post">Déposer une annonce</span>
+</a>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

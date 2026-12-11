@@ -1,4 +1,4 @@
-/* Samsar Lekolchi — app.js (v3, Supabase)
+/* Samsar Lekolchi — app.js (v4 premium — same Supabase logic as v3)
    - Loads APPROVED listings from Supabase REST (see config.js).
      Empty / unreachable = honest empty state.
    - Search + city + category filters
@@ -12,6 +12,7 @@
 const PLATFORM_WHATSAPP = "212708960628"; // Emma's platform/seller number
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
 let LISTINGS = []; // filled by loadListings() from Supabase
+let LISTINGS_LOADED = false;
 
 const SUPABASE_READY =
   typeof SUPABASE_URL === "string" &&
@@ -31,7 +32,18 @@ function supabaseHeaders(extra) {
 
 const I18N = {
   fr: {
-    nav_listings:"Annonces", nav_how:"Comment ça marche", nav_pro:"Pro", nav_post:"Déposer une annonce",
+    nav_listings:"Annonces", nav_cats:"Catégories", nav_how:"Comment ça marche", nav_pro:"Pro", nav_post:"Déposer une annonce",
+    hero_tagline:"Tout se vend. Partout au Maroc.", hero_search_btn:"Chercher", free_word:"Gratuit", featured:"À la une",
+    trust1_t:"Partout au Maroc", trust1_p:"De Tanger à Dakhla, toutes les villes",
+    trust2_t:"Validation avant publication", trust2_p:"Chaque annonce est vérifiée par la plateforme",
+    trust3_t:"Contact WhatsApp direct", trust3_p:"Tu parles au vendeur, sans intermédiaire",
+    trust4_t:"Commission protégée", trust4_p:"Le samsar qui amène le client est enregistré",
+    cats_eyebrow:"Tout doit être dedans", cats_title:"Explore les catégories",
+    cats_sub:"Une seule plateforme pour tout vendre et tout trouver, dans tout le Maroc.",
+    listings_eyebrow:"Le souk, en ligne",
+    listings_sub:"Chaque annonce est validée avant publication. Contact direct avec le vendeur sur WhatsApp.",
+    how_eyebrow:"Simple comme au souk", how_caption:"Le samsar d'hier, la plateforme d'aujourd'hui.",
+    form_eyebrow:"À toi de vendre",
     hero_eyebrow:"Partout au Maroc",
     hero_title:"Samsar Lekolchi — tout, en un seul endroit",
     hero_sub:"Immobilier, voitures, services, emploi… tout, partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.",
@@ -67,7 +79,18 @@ const I18N = {
     lang_btn:"عربي"
   },
   ar: {
-    nav_listings:"الإعلانات", nav_how:"كيفاش كتخدم", nav_pro:"برو", nav_post:"حط إعلان",
+    nav_listings:"الإعلانات", nav_cats:"الأصناف", nav_how:"كيفاش كتخدم", nav_pro:"برو", nav_post:"حط إعلان",
+    hero_tagline:"كلشي كيتباع، في المغرب كامل", hero_search_btn:"قلّب", free_word:"فابور", featured:"مميز",
+    trust1_t:"في المغرب كامل", trust1_p:"من طنجة للداخلة، كل المدن",
+    trust2_t:"المصادقة قبل النشر", trust2_p:"كل إعلان كيتراجع من طرف المنصة",
+    trust3_t:"تواصل مباشر فواتساب", trust3_p:"كتهضر مع البائع، بلا وسيط",
+    trust4_t:"العمولة محمية", trust4_p:"السمسار اللي جاب الكليان كيتسجل",
+    cats_eyebrow:"كلشي خاصو يكون هنا", cats_title:"اكتشف الأصناف",
+    cats_sub:"منصة وحدة باش تبيع كلشي وتلقى كلشي، في المغرب كامل.",
+    listings_eyebrow:"السوق، أونلاين",
+    listings_sub:"كل إعلان كيتصادق عليه قبل النشر. تواصل مباشرة مع البائع فواتساب.",
+    how_eyebrow:"ساهلة بحال السوق", how_caption:"سمسار البارح، منصة اليوم.",
+    form_eyebrow:"دورك تبيع",
     hero_eyebrow:"في جميع أنحاء المغرب",
     hero_title:"سمسار لكلشي — كلشي فبلاصة وحدة",
     hero_sub:"العقارات، السيارات، الخدمات، الشغل… كلشي، في جميع أنحاء المغرب. كتلقى، وكتواصل مباشرة فواتساب — بلا وسطاء مخفيين.",
@@ -174,16 +197,17 @@ function render(){
   grid.innerHTML = items.map(l=>{
     const wa = "https://wa.me/" + String(l.whatsapp||"").replace(/\D/g,"") +
       "?text=" + encodeURIComponent((lang==="ar"?"سلام! شفت الإعلان ديالك فسمسار لكلشي: ":"Bonjour ! J'ai vu votre annonce sur Samsar Lekolchi : ") + l.title);
-    const photo = l.photo_url ? `<img src="${esc(l.photo_url)}" alt="" loading="lazy" onerror="this.parentNode.textContent='س'">` : "س";
-    return `<article class="card">
-      <div class="card-photo">${photo}</div>
+    const photo = l.photo_url ? `<img src="${esc(l.photo_url)}" alt="" loading="lazy" onerror="this.remove()">` : "س";
+    const badge = l.featured ? `<span class="featured-badge">★ ${t("featured")}</span>` : "";
+    return `<article class="card${l.featured ? " featured" : ""}">
+      <div class="card-photo">${badge}${photo}</div>
       <div class="card-body">
         <div class="card-meta"><span class="tag">${esc(CAT_LABEL[l.category]?.[lang]||l.category)}</span><span class="tag city">${esc(l.city)}</span></div>
         <h3>${esc(l.title)}</h3><p class="card-price">${esc(l.price||"")}</p><p class="card-desc">${esc(l.description||"")}</p>
-        <a class="btn-wa" href="${wa}" target="_blank" rel="noopener">${t("wa_contact")}</a>
+        <a class="btn-wa" href="${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>${t("wa_contact")}</a>
       </div></article>`;
   }).join("");
-  if (items.length === 0){
+  if (items.length === 0 && LISTINGS_LOADED){
     empty.classList.remove("hidden");
     empty.querySelector("p").textContent = LISTINGS.length > 0 ? t("no_result") : t("empty_text");
   } else empty.classList.add("hidden");
@@ -192,18 +216,28 @@ function render(){
 /* Load approved listings from Supabase — graceful empty state if the
    config placeholders are still in place or the fetch fails. */
 async function loadListings(){
-  if (!SUPABASE_READY) { LISTINGS = []; render(); return; }
+  if (!SUPABASE_READY) { LISTINGS = []; LISTINGS_LOADED = true; hideSkeleton(); render(); return; }
   try {
     const url = SUPABASE_URL + "/rest/v1/listings?status=eq.approved&order=featured.desc,created_at.desc";
-    const res = await fetch(url, { headers: supabaseHeaders(), cache: "no-store" });
+    const ctrl = ("AbortController" in window) ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    const res = await fetch(url, { headers: supabaseHeaders(), cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
+    if (timer) clearTimeout(timer);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     if (Array.isArray(data)) LISTINGS = data;
   } catch (e) {
     LISTINGS = [];
   }
+  LISTINGS_LOADED = true;
+  hideSkeleton();
   buildCityFilter();
   render();
+}
+
+function hideSkeleton(){
+  const sk = document.getElementById("skeletonGrid");
+  if (sk) sk.classList.add("hidden");
 }
 
 document.getElementById("searchInput").addEventListener("input", render);
@@ -320,6 +354,33 @@ document.getElementById("postForm").addEventListener("submit", async e=>{
     submitBtn.disabled = false;
   }
 });
+
+/* ---------- v4 premium: hero search + reveal on scroll ---------- */
+const heroSearchForm = document.getElementById("heroSearchForm");
+if (heroSearchForm) {
+  heroSearchForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = document.getElementById("heroSearch").value;
+    const main = document.getElementById("searchInput");
+    main.value = q;
+    render();
+    document.getElementById("annonces").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("heroSearch").addEventListener("input", e => {
+    document.getElementById("searchInput").value = e.target.value;
+    render();
+  });
+}
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+}
 
 applyLang();
 loadListings();
