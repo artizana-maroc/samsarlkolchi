@@ -32,14 +32,14 @@ function supabaseHeaders(extra) {
 const I18N = {
   fr: {
     nav_listings:"Annonces", nav_how:"Comment ça marche", nav_pro:"Pro", nav_post:"Déposer une annonce",
-    hero_eyebrow:"Rissani · Merzouga · Erfoud",
+    hero_eyebrow:"Partout au Maroc",
     hero_title:"Samsar Lekolchi — tout, en un seul endroit",
-    hero_sub:"Immobilier, voitures et services à Rissani, Merzouga et Erfoud. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.",
+    hero_sub:"Immobilier, voitures et services partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.",
     hero_cta_browse:"Voir les annonces", hero_cta_post:"Déposer gratuitement",
     cat_all:"Tout", cat_immobilier:"Immobilier", cat_voitures:"Voitures", cat_services:"Services",
     listings_title:"Les annonces", search_ph:"Rechercher… (ex. appartement, voiture, plombier)", city_all:"Toutes les villes",
     empty_title:"Les premières annonces arrivent",
-    empty_text:"La plateforme ouvre à Rissani, Merzouga et Erfoud. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.",
+    empty_text:"La plateforme ouvre partout au Maroc. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.",
     empty_cta:"Déposer mon annonce gratuitement",
     no_result:"Aucune annonce ne correspond à ta recherche pour le moment.",
     wa_contact:"Contacter sur WhatsApp",
@@ -54,7 +54,7 @@ const I18N = {
     pro_cta:"Je veux l'offre Pro sur WhatsApp",
     form_title:"Déposer une annonce — gratuit",
     form_intro:"Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.",
-    f_cat:"Catégorie", f_city:"Ville", f_title:"Titre de l'annonce", f_price:"Prix", f_phone:"Ton numéro WhatsApp", f_desc:"Description",
+    f_cat:"Catégorie", f_city:"Ville", f_city_ph:"Ex. Casablanca, Agadir, Rissani…", f_title:"Titre de l'annonce", f_price:"Prix", f_phone:"Ton numéro WhatsApp", f_desc:"Description",
     f_photo:"Photo du bien / de la voiture / du service",
     f_photo_help:"Ajoute une photo claire — les annonces avec photo se vendent beaucoup plus vite. (5 Mo maximum)",
     f_submit:"Envoyer mon annonce",
@@ -62,20 +62,20 @@ const I18N = {
     f_success:"Annonce reçue ! Elle apparaîtra sur le site après validation.",
     f_error:"L'envoi a échoué. Réessaie dans un moment, ou contacte-nous sur WhatsApp.",
     f_photo_too_big:"Photo trop lourde (plus de 5 Mo). Choisis une photo plus légère.",
-    footer_line:"Immobilier, voitures et services à Rissani, Merzouga et Erfoud.",
+    footer_line:"Immobilier, voitures et services partout au Maroc.",
     footer_small:"Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.",
     lang_btn:"عربي"
   },
   ar: {
     nav_listings:"الإعلانات", nav_how:"كيفاش كتخدم", nav_pro:"برو", nav_post:"حط إعلان",
-    hero_eyebrow:"الريصاني · مرزوكة · أرفود",
+    hero_eyebrow:"في جميع أنحاء المغرب",
     hero_title:"سمسار لكلشي — كلشي فبلاصة وحدة",
-    hero_sub:"العقار، الطوموبيلات والخدمات فالريصاني ومرزوكة وأرفود. كتلقى، وكتواصل مباشرة فواتساب — بلا وسطاء مخفيين.",
+    hero_sub:"العقار، الطوموبيلات والخدمات في جميع أنحاء المغرب. كتلقى، وكتواصل مباشرة فواتساب — بلا وسطاء مخفيين.",
     hero_cta_browse:"شوف الإعلانات", hero_cta_post:"حط إعلانك فابور",
     cat_all:"كلشي", cat_immobilier:"العقار", cat_voitures:"الطوموبيلات", cat_services:"الخدمات",
     listings_title:"الإعلانات", search_ph:"قلّب… (مثال: دار، طوموبيل، بلومبي)", city_all:"كل المدن",
     empty_title:"الإعلانات الأولى جاية فالطريق",
-    empty_text:"المنصة كتفتح فالريصاني ومرزوكة وأرفود. كون من الأوائل: حط إعلانك فابور، والكليان يتواصل معاك مباشرة فواتساب.",
+    empty_text:"المنصة كتفتح في جميع أنحاء المغرب. كون من الأوائل: حط إعلانك فابور، والكليان يتواصل معاك مباشرة فواتساب.",
     empty_cta:"نحط إعلاني فابور",
     no_result:"حتى إعلان ما كيوافق البحث ديالك دابا.",
     wa_contact:"تواصل فواتساب",
@@ -90,7 +90,7 @@ const I18N = {
     pro_cta:"بغيت عرض برو فواتساب",
     form_title:"حط إعلان — فابور",
     form_intro:"عمّر هاد الاستمارة وزيد تصويرة: إعلانك غادي يبان فالموقع بعد المصادقة عليه.",
-    f_cat:"الصنف", f_city:"المدينة", f_title:"عنوان الإعلان", f_price:"الثمن", f_phone:"رقم واتساب ديالك", f_desc:"الوصف",
+    f_cat:"الصنف", f_city:"المدينة", f_city_ph:"مثال: الدار البيضاء، أكادير، الريصاني…", f_title:"عنوان الإعلان", f_price:"الثمن", f_phone:"رقم واتساب ديالك", f_desc:"الوصف",
     f_photo:"تصويرة العقار / الطوموبيل / الخدمة",
     f_photo_help:"زيد تصويرة واضحة — الإعلانات بالتصاور كيتباعو بسرعة. (5 ميغا كحد أقصى)",
     f_submit:"صيفط إعلاني",
@@ -98,7 +98,7 @@ const I18N = {
     f_success:"توصلنا بإعلانك! غادي يبان فالموقع بعد المصادقة عليه.",
     f_error:"وقع مشكل فالإرسال. عاود المحاولة، ولا تواصل معانا فواتساب.",
     f_photo_too_big:"التصويرة ثقيلة بزاف (كثر من 5 ميغا). اختار تصويرة أخف.",
-    footer_line:"العقار، الطوموبيلات والخدمات فالريصاني ومرزوكة وأرفود.",
+    footer_line:"العقار، الطوموبيلات والخدمات في جميع أنحاء المغرب.",
     footer_small:"تواصل مباشرة فواتساب فكل إعلان. عمولة السمسار محمية.",
     lang_btn:"Français"
   }
@@ -114,14 +114,39 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.getElementById("langToggle").textContent = t("lang_btn");
+  buildCityFilter();
   render();
+}
+
+/* City filter is built from the distinct cities actually present in the
+   approved listings (nationwide scope — any Moroccan city can appear).
+   With no listings yet, only "Toutes les villes" is shown. */
+function buildCityFilter(){
+  const sel = document.getElementById("cityFilter");
+  const current = sel.value || "all";
+  const seen = new Map(); // lowercase -> display form (first seen)
+  LISTINGS.forEach(l=>{
+    const c = String(l.city || "").trim();
+    if (c && !seen.has(c.toLowerCase())) seen.set(c.toLowerCase(), c);
+  });
+  const cities = Array.from(seen.values()).sort((a,b)=>a.localeCompare(b, "fr"));
+  sel.innerHTML = "";
+  const allOpt = document.createElement("option");
+  allOpt.value = "all"; allOpt.textContent = t("city_all");
+  sel.appendChild(allOpt);
+  cities.forEach(c=>{
+    const o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    sel.appendChild(o);
+  });
+  sel.value = cities.some(c=>c.toLowerCase()===current.toLowerCase()) ? current : "all";
 }
 
 function matches(l){
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const city = document.getElementById("cityFilter").value;
   if (activeCat !== "all" && l.category !== activeCat) return false;
-  if (city !== "all" && l.city !== city) return false;
+  if (city !== "all" && String(l.city||"").trim().toLowerCase() !== city.trim().toLowerCase()) return false;
   if (q && !(l.title+" "+(l.description||"")+" "+l.city+" "+(CAT_LABEL[l.category]?.fr||"")).toLowerCase().includes(q)) return false;
   return true;
 }
@@ -165,6 +190,7 @@ async function loadListings(){
   } catch (e) {
     LISTINGS = [];
   }
+  buildCityFilter();
   render();
 }
 

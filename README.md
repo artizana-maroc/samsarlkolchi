@@ -1,7 +1,11 @@
 # Samsar Lekolchi — samsarlkolchi.com (v3)
 
 Site public de Samsar Lekolchi (سمسار لكلشي) : immobilier, voitures et
-services à Rissani, Merzouga et Erfoud.
+services **partout au Maroc** (décision d'Emma, 2026-12-11 : « سمسار الكلشي
+c'est dans tout le Maroc » — pas seulement Rissani/Merzouga/Erfoud, qui
+restent de simples villes d'exemple dans les suggestions). Le champ ville
+du formulaire est libre (avec suggestions), et le filtre ville du site
+est construit dynamiquement à partir des villes des annonces publiées.
 
 **Hébergement : GitHub Pages uniquement** (compte GitHub `artizana-maroc`,
 dépôt public `samsarlkolchi`). Pas de Netlify. Artizana et Samsar sont

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samsar Lekolchi — سمسار لكلشي | Immobilier, Voitures & Services à Rissani, Merzouga, Erfoud — samsarlkolchi.com</title>
-<meta name="description" content="Samsar Lekolchi (سمسار لكلشي) sur samsarlkolchi.com : immobilier, voitures et services à Rissani, Merzouga et Erfoud. Contact direct par WhatsApp, commission du samsar protégée. Dépose ton annonce gratuitement.">
+<title>Samsar Lekolchi — سمسار لكلشي | Immobilier, Voitures & Services partout au Maroc — samsarlkolchi.com</title>
+<meta name="description" content="Samsar Lekolchi (سمسار لكلشي) sur samsarlkolchi.com : immobilier, voitures et services partout au Maroc. Contact direct par WhatsApp, commission du samsar protégée. Dépose ton annonce gratuitement.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samsar Lekolchi">
 <meta property="og:title" content="Samsar Lekolchi — سمسار لكلشي">
-<meta property="og:description" content="Immobilier, voitures et services à Rissani, Merzouga et Erfoud. Contact WhatsApp direct, commission protégée. samsarlkolchi.com">
+<meta property="og:description" content="Immobilier, voitures et services partout au Maroc. Contact WhatsApp direct, commission protégée. samsarlkolchi.com">
 <meta property="og:url" content="https://samsarlkolchi.com/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://samsarlkolchi.com/">
@@ -32,9 +32,9 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Rissani · Merzouga · Erfoud</p>
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Partout au Maroc</p>
     <h1><span data-i18n="hero_title">Samsar Lekolchi — tout, en un seul endroit</span><span class="hero-ar">سمسار لكلشي</span></h1>
-    <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures et services à Rissani, Merzouga et Erfoud. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
+    <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures et services partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="#annonces" data-i18n="hero_cta_browse">Voir les annonces</a>
       <a class="btn btn-ghost" href="#deposer" data-i18n="hero_cta_post">Déposer gratuitement</a>
@@ -53,9 +53,7 @@
       <input id="searchInput" type="search" placeholder="Rechercher… (ex. appartement, voiture, plombier)" data-i18n-ph="search_ph">
       <select id="cityFilter" aria-label="Ville">
         <option value="all" data-i18n="city_all">Toutes les villes</option>
-        <option value="Rissani">Rissani</option>
-        <option value="Merzouga">Merzouga</option>
-        <option value="Erfoud">Erfoud</option>
+        <!-- options ville ajoutées dynamiquement par app.js selon les annonces publiées -->
       </select>
       <div class="cat-filters" role="group" aria-label="Catégorie">
         <button type="button" class="chip active" data-cat="all" data-i18n="cat_all">Tout</button>
@@ -67,7 +65,7 @@
     <div id="listingsGrid" class="grid"></div>
     <div id="emptyState" class="empty-state">
       <h3 data-i18n="empty_title">Les premières annonces arrivent</h3>
-      <p data-i18n="empty_text">La plateforme ouvre à Rissani, Merzouga et Erfoud. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.</p>
+      <p data-i18n="empty_text">La plateforme ouvre partout au Maroc. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.</p>
       <a class="btn btn-gold" href="#deposer" data-i18n="empty_cta">Déposer mon annonce gratuitement</a>
     </div>
   </section>
@@ -114,9 +112,29 @@
           <option value="services" data-i18n="cat_services">Services</option>
         </select></label>
       <label><span data-i18n="f_city">Ville</span>
-        <select id="fCity" required>
-          <option>Rissani</option><option>Merzouga</option><option>Erfoud</option>
-        </select></label>
+        <input id="fCity" type="text" required maxlength="60" list="citySuggestions" autocomplete="off" placeholder="Ex. Casablanca, Agadir, Rissani…" data-i18n-ph="f_city_ph">
+        <datalist id="citySuggestions">
+          <option value="Casablanca"></option>
+          <option value="Rabat"></option>
+          <option value="Marrakech"></option>
+          <option value="Agadir"></option>
+          <option value="Tanger"></option>
+          <option value="Fès"></option>
+          <option value="Meknès"></option>
+          <option value="Oujda"></option>
+          <option value="Kénitra"></option>
+          <option value="Tétouan"></option>
+          <option value="Mohammedia"></option>
+          <option value="El Jadida"></option>
+          <option value="Béni Mellal"></option>
+          <option value="Errachidia"></option>
+          <option value="Rissani"></option>
+          <option value="Merzouga"></option>
+          <option value="Erfoud"></option>
+          <option value="Ouarzazate"></option>
+          <option value="Laâyoune"></option>
+          <option value="Dakhla"></option>
+        </datalist></label>
       <label><span data-i18n="f_title">Titre de l'annonce</span>
         <input id="fTitle" type="text" required maxlength="90" placeholder="Ex. Maison 3 chambres à louer"></label>
       <label><span data-i18n="f_price">Prix</span>
@@ -138,7 +156,7 @@
 
 <footer class="site-footer">
   <p class="footer-brand">Samsar Lekolchi · سمسار لكلشي</p>
-  <p><a href="https://samsarlkolchi.com/">samsarlkolchi.com</a> — <span data-i18n="footer_line">Immobilier, voitures et services à Rissani, Merzouga et Erfoud.</span></p>
+  <p><a href="https://samsarlkolchi.com/">samsarlkolchi.com</a> — <span data-i18n="footer_line">Immobilier, voitures et services partout au Maroc.</span></p>
   <p class="footer-small" data-i18n="footer_small">Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.</p>
   <p class="footer-small"><a href="admin.html">Administration</a></p>
 </footer>

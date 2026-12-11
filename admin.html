@@ -78,11 +78,29 @@
         </select>
       </label>
       <label>Ville
-        <select id="mCity" required>
-          <option>Rissani</option>
-          <option>Merzouga</option>
-          <option>Erfoud</option>
-        </select>
+        <input id="mCity" type="text" required maxlength="60" list="citySuggestions" autocomplete="off" placeholder="Ex. Casablanca, Agadir, Rissani…">
+        <datalist id="citySuggestions">
+          <option value="Casablanca"></option>
+          <option value="Rabat"></option>
+          <option value="Marrakech"></option>
+          <option value="Agadir"></option>
+          <option value="Tanger"></option>
+          <option value="Fès"></option>
+          <option value="Meknès"></option>
+          <option value="Oujda"></option>
+          <option value="Kénitra"></option>
+          <option value="Tétouan"></option>
+          <option value="Mohammedia"></option>
+          <option value="El Jadida"></option>
+          <option value="Béni Mellal"></option>
+          <option value="Errachidia"></option>
+          <option value="Rissani"></option>
+          <option value="Merzouga"></option>
+          <option value="Erfoud"></option>
+          <option value="Ouarzazate"></option>
+          <option value="Laâyoune"></option>
+          <option value="Dakhla"></option>
+        </datalist>
       </label>
       <label class="full">Titre
         <input id="mTitle" type="text" maxlength="90" placeholder="Ex. Maison 3 chambres à louer" required>
