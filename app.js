@@ -1,13 +1,33 @@
-/* Samsar Lekolchi — app.js
-   - Loads listings from listings.json (fetch) — empty = honest empty state
-     listings.json is the ONLY data source; it is edited via /admin.html
-     (GitHub API) or directly in the GitHub repo.
+/* Samsar Lekolchi — app.js (v3, Supabase)
+   - Loads APPROVED listings from Supabase REST (see config.js).
+     Empty / unreachable = honest empty state.
    - Search + city + category filters
    - FR / AR (Darija) toggle with RTL
-   - "Déposer une annonce" form -> WhatsApp to the platform number
+   - "Déposer une annonce" form: the seller submits the listing AND
+     the photo themselves. Photo -> Supabase Storage bucket
+     "listing-photos"; listing row inserted with status "pending".
+     Emma validates in /admin.html before it appears on the site.
+   - Pro button + per-listing contact buttons still open WhatsApp.
 */
 const PLATFORM_WHATSAPP = "212708960628"; // Emma's platform/seller number
-let LISTINGS = []; // filled by loadListings() from listings.json
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
+let LISTINGS = []; // filled by loadListings() from Supabase
+
+const SUPABASE_READY =
+  typeof SUPABASE_URL === "string" &&
+  SUPABASE_URL.indexOf("YOUR-PROJECT") === -1 &&
+  typeof SUPABASE_ANON_KEY === "string" &&
+  SUPABASE_ANON_KEY.indexOf("YOUR-ANON") === -1;
+
+function supabaseHeaders(extra) {
+  return Object.assign(
+    {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: "Bearer " + SUPABASE_ANON_KEY
+    },
+    extra || {}
+  );
+}
 
 const I18N = {
   fr: {
@@ -24,7 +44,7 @@ const I18N = {
     no_result:"Aucune annonce ne correspond à ta recherche pour le moment.",
     wa_contact:"Contacter sur WhatsApp",
     how_title:"Comment ça marche",
-    how1_t:"Tu déposes", how1_p:"Remplis le formulaire en bas de page : catégorie, ville, prix, photos. Ton annonce part directement sur le WhatsApp de la plateforme pour validation.",
+    how1_t:"Tu déposes", how1_p:"Remplis le formulaire en bas de page : catégorie, ville, prix et photo. Ton annonce arrive directement à la plateforme et elle est publiée après validation.",
     how2_t:"Le client te contacte", how2_p:"Chaque annonce a son propre bouton WhatsApp : le client parle directement avec le vendeur ou l'artisan, sans passer par un bureau.",
     how3_t:"La commission est protégée", how3_p:"Le samsar qui a amené le client est enregistré. Sa commission est tracée et respectée — c'est la règle de la maison.",
     protect_t:"« J'ai amené ce client » — la commission protégée",
@@ -33,8 +53,15 @@ const I18N = {
     pro_f1:"Annonces illimitées", pro_f2:"Annonces mises en avant dans les résultats", pro_f3:"Suivi de tes clients et de tes commissions", pro_f4:"Badge professionnel de confiance",
     pro_cta:"Je veux l'offre Pro sur WhatsApp",
     form_title:"Déposer une annonce — gratuit",
-    form_intro:"Remplis ce formulaire : il s'ouvrira dans WhatsApp avec ton annonce déjà écrite, prête à envoyer à la plateforme.",
-    f_cat:"Catégorie", f_city:"Ville", f_title:"Titre de l'annonce", f_price:"Prix", f_phone:"Ton numéro WhatsApp", f_desc:"Description", f_submit:"Envoyer via WhatsApp",
+    form_intro:"Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.",
+    f_cat:"Catégorie", f_city:"Ville", f_title:"Titre de l'annonce", f_price:"Prix", f_phone:"Ton numéro WhatsApp", f_desc:"Description",
+    f_photo:"Photo du bien / de la voiture / du service",
+    f_photo_help:"Ajoute une photo claire — les annonces avec photo se vendent beaucoup plus vite. (5 Mo maximum)",
+    f_submit:"Envoyer mon annonce",
+    f_sending:"Envoi de ton annonce…",
+    f_success:"Annonce reçue ! Elle apparaîtra sur le site après validation.",
+    f_error:"L'envoi a échoué. Réessaie dans un moment, ou contacte-nous sur WhatsApp.",
+    f_photo_too_big:"Photo trop lourde (plus de 5 Mo). Choisis une photo plus légère.",
     footer_line:"Immobilier, voitures et services à Rissani, Merzouga et Erfoud.",
     footer_small:"Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.",
     lang_btn:"عربي"
@@ -53,7 +80,7 @@ const I18N = {
     no_result:"حتى إعلان ما كيوافق البحث ديالك دابا.",
     wa_contact:"تواصل فواتساب",
     how_title:"كيفاش كتخدم",
-    how1_t:"كتـحط الإعلان", how1_p:"عمّر الاستمارة لتحت: الصنف، المدينة، الثمن، التصاور. إعلانك كيمشي مباشرة لواتساب المنصة باش يتصادق عليه.",
+    how1_t:"كتـحط الإعلان", how1_p:"عمّر الاستمارة لتحت: الصنف، المدينة، الثمن، وزيد تصويرة. إعلانك كيوصل مباشرة للمنصة، وكيتـنشر بعد ما يتصادق عليه.",
     how2_t:"الكليان كيتواصل معاك", how2_p:"كل إعلان عندو زر واتساب خاص بيه: الكليان كيهضر مباشرة مع البائع ولا الحرفي، بلا ما يدوز من مكتب.",
     how3_t:"العمولة محمية", how3_p:"السمسار اللي جاب الكليان كيتسجل. العمولة ديالو كتبقى متبعة ومحترمة — هادي هي قاعدة الدار.",
     protect_t:"« أنا اللي جبت هاد الكليان » — العمولة المحمية",
@@ -62,15 +89,21 @@ const I18N = {
     pro_f1:"إعلانات بلا حدود", pro_f2:"إعلانات مبرزة فالنتائج", pro_f3:"تتبع الكليان والعمولات ديالك", pro_f4:"شارة ثقة للمحترفين",
     pro_cta:"بغيت عرض برو فواتساب",
     form_title:"حط إعلان — فابور",
-    form_intro:"عمّر هاد الاستمارة: غادي تفتح فواتساب وإعلانك مكتوب واجد باش تصيفطو للمنصة.",
-    f_cat:"الصنف", f_city:"المدينة", f_title:"عنوان الإعلان", f_price:"الثمن", f_phone:"رقم واتساب ديالك", f_desc:"الوصف", f_submit:"صيفط عبر واتساب",
+    form_intro:"عمّر هاد الاستمارة وزيد تصويرة: إعلانك غادي يبان فالموقع بعد المصادقة عليه.",
+    f_cat:"الصنف", f_city:"المدينة", f_title:"عنوان الإعلان", f_price:"الثمن", f_phone:"رقم واتساب ديالك", f_desc:"الوصف",
+    f_photo:"تصويرة العقار / الطوموبيل / الخدمة",
+    f_photo_help:"زيد تصويرة واضحة — الإعلانات بالتصاور كيتباعو بسرعة. (5 ميغا كحد أقصى)",
+    f_submit:"صيفط إعلاني",
+    f_sending:"كنصيفطو إعلانك…",
+    f_success:"توصلنا بإعلانك! غادي يبان فالموقع بعد المصادقة عليه.",
+    f_error:"وقع مشكل فالإرسال. عاود المحاولة، ولا تواصل معانا فواتساب.",
+    f_photo_too_big:"التصويرة ثقيلة بزاف (كثر من 5 ميغا). اختار تصويرة أخف.",
     footer_line:"العقار، الطوموبيلات والخدمات فالريصاني ومرزوكة وأرفود.",
     footer_small:"تواصل مباشرة فواتساب فكل إعلان. عمولة السمسار محمية.",
     lang_btn:"Français"
   }
 };
 const CAT_LABEL = { immobilier:{fr:"Immobilier",ar:"العقار"}, voitures:{fr:"Voitures",ar:"الطوموبيلات"}, services:{fr:"Services",ar:"الخدمات"} };
-const CAT_INITIAL = { immobilier:"S", voitures:"S", services:"S" };
 let lang = "fr", activeCat = "all";
 
 function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k; }
@@ -89,7 +122,7 @@ function matches(l){
   const city = document.getElementById("cityFilter").value;
   if (activeCat !== "all" && l.category !== activeCat) return false;
   if (city !== "all" && l.city !== city) return false;
-  if (q && !(l.title+" "+l.description+" "+l.city+" "+(CAT_LABEL[l.category]?.fr||"")).toLowerCase().includes(q)) return false;
+  if (q && !(l.title+" "+(l.description||"")+" "+l.city+" "+(CAT_LABEL[l.category]?.fr||"")).toLowerCase().includes(q)) return false;
   return true;
 }
 
@@ -104,27 +137,28 @@ function render(){
   grid.innerHTML = items.map(l=>{
     const wa = "https://wa.me/" + String(l.whatsapp||"").replace(/\D/g,"") +
       "?text=" + encodeURIComponent((lang==="ar"?"سلام! شفت الإعلان ديالك فسمسار لكلشي: ":"Bonjour ! J'ai vu votre annonce sur Samsar Lekolchi : ") + l.title);
-    const photo = l.photo ? `<img src="${esc(l.photo)}" alt="" loading="lazy" onerror="this.parentNode.textContent='س'">` : "س";
+    const photo = l.photo_url ? `<img src="${esc(l.photo_url)}" alt="" loading="lazy" onerror="this.parentNode.textContent='س'">` : "س";
     return `<article class="card">
       <div class="card-photo">${photo}</div>
       <div class="card-body">
         <div class="card-meta"><span class="tag">${esc(CAT_LABEL[l.category]?.[lang]||l.category)}</span><span class="tag city">${esc(l.city)}</span></div>
-        <h3>${esc(l.title)}</h3><p class="card-price">${esc(l.price)}</p><p class="card-desc">${esc(l.description||"")}</p>
+        <h3>${esc(l.title)}</h3><p class="card-price">${esc(l.price||"")}</p><p class="card-desc">${esc(l.description||"")}</p>
         <a class="btn-wa" href="${wa}" target="_blank" rel="noopener">${t("wa_contact")}</a>
       </div></article>`;
   }).join("");
   if (items.length === 0){
     empty.classList.remove("hidden");
-    if (LISTINGS.length > 0)
-      empty.querySelector("p").textContent = t("no_result");
+    empty.querySelector("p").textContent = LISTINGS.length > 0 ? t("no_result") : t("empty_text");
   } else empty.classList.add("hidden");
 }
 
-/* Load listings.json — graceful empty state if the fetch fails
-   (offline preview, file missing, invalid JSON, etc.). */
+/* Load approved listings from Supabase — graceful empty state if the
+   config placeholders are still in place or the fetch fails. */
 async function loadListings(){
+  if (!SUPABASE_READY) { LISTINGS = []; render(); return; }
   try {
-    const res = await fetch("listings.json", { cache: "no-store" });
+    const url = SUPABASE_URL + "/rest/v1/listings?status=eq.approved&order=featured.desc,created_at.desc";
+    const res = await fetch(url, { headers: supabaseHeaders(), cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     if (Array.isArray(data)) LISTINGS = data;
@@ -147,21 +181,106 @@ document.querySelectorAll("[data-cat-link]").forEach(a=>a.addEventListener("clic
 }));
 document.getElementById("langToggle").addEventListener("click", ()=>{ lang = lang==="fr" ? "ar" : "fr"; applyLang(); });
 
-/* Pro -> WhatsApp */
+/* Pro -> WhatsApp (unchanged) */
 document.getElementById("proWhatsapp").href = "https://wa.me/" + PLATFORM_WHATSAPP +
   "?text=" + encodeURIComponent("Bonjour ! Je suis intéressé par l'offre Samsar Lekolchi Pro (199 DH/mois) sur samsarlkolchi.com. Pouvez-vous m'expliquer comment l'activer ?");
 
-/* Post form -> WhatsApp to platform number */
-document.getElementById("postForm").addEventListener("submit", e=>{
+/* ---------- Deposit form: self-service via Supabase ---------- */
+function setFormStatus(key, kind){
+  const el = document.getElementById("formStatus");
+  el.textContent = key ? t(key) : "";
+  el.className = "form-status full" + (kind ? " " + kind : "");
+}
+
+function sanitizeFileName(name){
+  return String(name || "photo")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "photo";
+}
+
+/* Moroccan numbers typed as 06… become 2126… so wa.me links work. */
+function normalizeWhatsapp(raw){
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("00212")) d = d.slice(2);
+  else if (d.startsWith("0")) d = "212" + d.slice(1);
+  return d;
+}
+
+/* Photo preview + size guard as soon as a file is chosen */
+document.getElementById("fPhoto").addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  const preview = document.getElementById("photoPreview");
+  setFormStatus("", "");
+  if (!file) { preview.classList.add("hidden"); preview.removeAttribute("src"); return; }
+  if (file.size > MAX_PHOTO_BYTES) {
+    setFormStatus("f_photo_too_big", "err");
+    e.target.value = "";
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+});
+
+document.getElementById("postForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
-  const msg = [
-    "Nouvelle annonce — Samsar Lekolchi (samsarlkolchi.com)", "",
-    "Catégorie : " + v("fCategory"), "Ville : " + v("fCity"),
-    "Titre : " + v("fTitle"), "Prix : " + v("fPrice"),
-    "Mon WhatsApp : " + v("fPhone"), "Description : " + (v("fDesc") || "—")
-  ].join("\n");
-  window.open("https://wa.me/" + PLATFORM_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  const submitBtn = document.getElementById("postSubmit");
+  const fileInput = document.getElementById("fPhoto");
+  const file = fileInput.files && fileInput.files[0];
+
+  if (file && file.size > MAX_PHOTO_BYTES) { setFormStatus("f_photo_too_big", "err"); return; }
+  if (!SUPABASE_READY) { setFormStatus("f_error", "err"); return; }
+
+  submitBtn.disabled = true;
+  setFormStatus("f_sending", "info");
+  try {
+    let photoUrl = null;
+    if (file) {
+      const path = Date.now() + "-" + sanitizeFileName(file.name);
+      const up = await fetch(
+        SUPABASE_URL + "/storage/v1/object/listing-photos/" + encodeURIComponent(path),
+        {
+          method: "POST",
+          headers: supabaseHeaders({ "Content-Type": file.type || "application/octet-stream" }),
+          body: file
+        }
+      );
+      if (!up.ok) throw new Error("upload HTTP " + up.status);
+      photoUrl = SUPABASE_URL + "/storage/v1/object/public/listing-photos/" + path;
+    }
+
+    const res = await fetch(SUPABASE_URL + "/rest/v1/listings", {
+      method: "POST",
+      headers: supabaseHeaders({
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      }),
+      body: JSON.stringify({
+        category: v("fCategory"),
+        city: v("fCity"),
+        title: v("fTitle"),
+        price: v("fPrice"),
+        description: v("fDesc") || null,
+        whatsapp: normalizeWhatsapp(v("fPhone")),
+        photo_url: photoUrl,
+        status: "pending"
+      })
+    });
+    if (!res.ok) throw new Error("insert HTTP " + res.status);
+
+    e.target.reset();
+    const preview = document.getElementById("photoPreview");
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
+    setFormStatus("f_success", "ok");
+  } catch (err) {
+    setFormStatus("f_error", "err");
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 applyLang();

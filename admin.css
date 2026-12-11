@@ -33,3 +33,20 @@
 .btn-small:hover{border-color:var(--gold-dark)}
 .btn-small.danger{color:#b3261e;border-color:#e5b4b0}
 .btn-small.danger:hover{background:#fdf0ef}
+
+/* v3 — file de validation */
+.panel-top{justify-content:flex-end;margin-bottom:.4rem}
+.panel-top .admin-help{margin-inline-end:auto;margin-bottom:0}
+.count-badge{color:var(--gold-dark);font-size:.9em}
+.listing-list{display:grid;gap:.9rem;margin-bottom:1.6rem}
+.listing-row{display:flex;gap:1rem;border:1px solid var(--line);border-radius:14px;padding:.9rem;background:#fffdf8}
+.listing-thumb{width:130px;height:100px;flex:0 0 auto;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.listing-thumb-empty{display:grid;place-items:center;background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:#f5d76e;font-size:1.8rem;font-weight:800}
+.listing-info{flex:1;min-width:0}
+.listing-info h3{font-size:1.05rem;margin-bottom:.2rem}
+.listing-meta{color:var(--muted);font-size:.9rem;margin-bottom:.3rem}
+.listing-desc{font-size:.93rem;margin-bottom:.5rem;white-space:pre-wrap}
+.btn-small.approve{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.btn-small.approve:hover{background:var(--emerald-dark)}
+.btn-small:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){.listing-row{flex-direction:column}.listing-thumb{width:100%;height:180px}}

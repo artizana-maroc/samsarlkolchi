@@ -76,7 +76,7 @@
   <section id="fonctionnement" class="section alt">
     <h2 data-i18n="how_title">Comment ça marche</h2>
     <div class="steps">
-      <article><span class="step-n">1</span><h3 data-i18n="how1_t">Tu déposes</h3><p data-i18n="how1_p">Remplis le formulaire en bas de page : catégorie, ville, prix, photos. Ton annonce part directement sur le WhatsApp de la plateforme pour validation.</p></article>
+      <article><span class="step-n">1</span><h3 data-i18n="how1_t">Tu déposes</h3><p data-i18n="how1_p">Remplis le formulaire en bas de page : catégorie, ville, prix, photos. Ton annonce arrive directement à la plateforme et elle est publiée après validation.</p></article>
       <article><span class="step-n">2</span><h3 data-i18n="how2_t">Le client te contacte</h3><p data-i18n="how2_p">Chaque annonce a son propre bouton WhatsApp : le client parle directement avec le vendeur ou l'artisan, sans passer par un bureau.</p></article>
       <article><span class="step-n">3</span><h3 data-i18n="how3_t">La commission est protégée</h3><p data-i18n="how3_p">Le samsar qui a amené le client est enregistré. Sa commission est tracée et respectée — c'est la règle de la maison.</p></article>
     </div>
@@ -105,13 +105,13 @@
   <!-- POST A LISTING -->
   <section id="deposer" class="section alt">
     <h2 data-i18n="form_title">Déposer une annonce — gratuit</h2>
-    <p class="form-intro" data-i18n="form_intro">Remplis ce formulaire : il s'ouvrira dans WhatsApp avec ton annonce déjà écrite, prête à envoyer à la plateforme.</p>
+    <p class="form-intro" data-i18n="form_intro">Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.</p>
     <form id="postForm" class="post-form">
       <label><span data-i18n="f_cat">Catégorie</span>
         <select id="fCategory" required>
-          <option value="Immobilier" data-i18n="cat_immobilier">Immobilier</option>
-          <option value="Voitures" data-i18n="cat_voitures">Voitures</option>
-          <option value="Services" data-i18n="cat_services">Services</option>
+          <option value="immobilier" data-i18n="cat_immobilier">Immobilier</option>
+          <option value="voitures" data-i18n="cat_voitures">Voitures</option>
+          <option value="services" data-i18n="cat_services">Services</option>
         </select></label>
       <label><span data-i18n="f_city">Ville</span>
         <select id="fCity" required>
@@ -125,7 +125,13 @@
         <input id="fPhone" type="tel" required maxlength="20" placeholder="06 XX XX XX XX"></label>
       <label class="full"><span data-i18n="f_desc">Description</span>
         <textarea id="fDesc" rows="4" maxlength="600" placeholder="Décris le bien, la voiture ou le service…"></textarea></label>
-      <button class="btn btn-gold full" type="submit" data-i18n="f_submit">Envoyer via WhatsApp</button>
+      <label class="full"><span data-i18n="f_photo">Photo du bien / de la voiture / du service</span>
+        <input id="fPhoto" type="file" accept="image/*">
+        <small class="form-help" data-i18n="f_photo_help">Ajoute une photo claire — les annonces avec photo se vendent beaucoup plus vite. (5 Mo maximum)</small>
+        <img id="photoPreview" class="photo-preview hidden" alt="">
+      </label>
+      <button class="btn btn-gold full" type="submit" id="postSubmit" data-i18n="f_submit">Envoyer mon annonce</button>
+      <p id="formStatus" class="form-status full" role="status"></p>
     </form>
   </section>
 </main>
@@ -137,6 +143,7 @@
   <p class="footer-small"><a href="admin.html">Administration</a></p>
 </footer>
 
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

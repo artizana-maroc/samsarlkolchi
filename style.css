@@ -100,3 +100,14 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1rem;letter-spacing:-.02em}
 /* RTL */
 [dir="rtl"] body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
 [dir="rtl"] .pro-card ul{text-align:right}
+
+/* v3 — deposit form photo + status */
+.post-form input[type="file"]{padding:.55rem .9rem;background:#fff}
+.form-help{color:var(--muted);font-weight:400;font-size:.85rem}
+.photo-preview{max-width:100%;max-height:240px;border-radius:12px;border:1px solid var(--line);object-fit:cover}
+.photo-preview.hidden{display:none}
+.form-status{font-weight:700;min-height:1.2em}
+.form-status.ok{color:var(--emerald)}
+.form-status.err{color:#b3261e}
+.form-status.info{color:var(--muted)}
+.post-form button:disabled{opacity:.55;cursor:wait}

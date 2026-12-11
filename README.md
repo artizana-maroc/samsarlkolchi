@@ -1,158 +1,91 @@
-# Samsar Lekolchi — samsarlkolchi.com
+# Samsar Lekolchi — samsarlkolchi.com (v3)
 
 Site public de Samsar Lekolchi (سمسار لكلشي) : immobilier, voitures et
 services à Rissani, Merzouga et Erfoud.
 
 **Hébergement : GitHub Pages uniquement** (compte GitHub `artizana-maroc`,
-dépôt public `samsarlkolchi`). Pas de Netlify.
+dépôt public `samsarlkolchi`). Pas de Netlify. Artizana et Samsar sont
+deux sites différents et séparés.
 
-**Aucune annonce fictive n'est publiée** : `listings.json` démarre vide.
-La page d'accueil affiche un état vide honnête tant qu'il n'y a pas de
-vraies annonces.
+**Nouveauté v3 (décision d'Emma, 2026-12-11)** : les vendeurs déposent
+eux-mêmes leur annonce **et leur photo** sur le site. L'annonce arrive
+« en attente » et **Emma la valide avant publication** dans
+`/admin.html`. Le dépôt par WhatsApp a été abandonné (le bouton WhatsApp
+de l'offre Pro et les boutons de contact de chaque annonce restent).
+
+## Comment ça marche
+
+- **Backend : Supabase (gratuit)**, projet `samsarlkolchi`.
+  - Table `public.listings` : `id`, `created_at`, `category`
+    (`immobilier` / `voitures` / `services`), `city`, `title`, `price`,
+    `description`, `whatsapp`, `photo_url`, `status`
+    (`pending` / `approved` / `rejected`, défaut `pending`), `featured`.
+  - Règles de sécurité (RLS) :
+    - visiteurs anonymes : lecture **uniquement** des annonces
+      `approved`, envoi **uniquement** en `pending` ;
+    - Emma authentifiée (son adresse e-mail d'administratrice) :
+      accès complet (valider, refuser, retirer, supprimer, publier).
+  - Bucket de stockage public `listing-photos` pour les photos
+    (envoi anonyme autorisé, lecture publique).
+- **Page d'accueil** : lit les annonces `approved` via l'API REST
+  Supabase (tri : mises en avant d'abord, puis les plus récentes).
+  Aucune annonce = état vide honnête, aucune annonce fictive.
+- **Formulaire « Déposer une annonce »** : photo optionnelle mais
+  fortement conseillée (aperçu avant envoi, 5 Mo maximum), envoi de la
+  photo dans le bucket, puis création de l'annonce en `pending`.
+  Message au vendeur : « Annonce reçue ! Elle apparaîtra sur le site
+  après validation. » (FR + arabe/darija, RTL.)
+- **Admin `/admin.html`** : connexion par **lien magique e-mail**
+  (pas de mot de passe). File « En attente de validation » avec
+  **Valider et publier** / **Refuser**, liste « Annonces publiées »
+  avec **Retirer du site** / **Supprimer définitivement**, et un
+  formulaire pour publier directement ses propres annonces.
+
+## Configuration — à faire une seule fois
+
+1. Créer le projet Supabase `samsarlkolchi` (plan gratuit), la table,
+   les règles RLS et le bucket `listing-photos` décrits ci-dessus.
+2. Dans Supabase → **Authentication → URL Configuration** :
+   - **Site URL** : `https://samsarlkolchi.com`
+   - **Redirect URLs** : ajouter `https://samsarlkolchi.com/admin.html`
+     (sans ça, le lien magique de connexion ne reviendra pas sur l'admin).
+3. Ouvrir **`config.js`** et remplacer les deux valeurs d'exemple :
+   - `SUPABASE_URL` → Project Settings → API → **Project URL**
+   - `SUPABASE_ANON_KEY` → Project Settings → API → clé **anon public**
+     (cette clé est publique par conception ; ne **jamais** mettre la
+     clé `service_role`, qui est secrète).
+4. Publier les fichiers sur GitHub Pages (voir ci-dessous), puis tester
+   en vrai : déposer une annonce test avec photo depuis le site,
+   la valider dans l'admin, vérifier qu'elle apparaît, puis la retirer.
+
+Tant que `config.js` contient les valeurs d'exemple, le site affiche
+l'état vide et le formulaire répond honnêtement que l'envoi a échoué —
+aucun faux succès.
+
+## Le jeton GitHub n'est plus nécessaire
+
+Dans la v2, l'admin modifiait `listings.json` avec un jeton personnel
+GitHub (PAT). **En v3, ce jeton ne sert plus** : les annonces vivent
+dans Supabase et Emma se connecte par lien e-mail. Ne pas créer de PAT
+pour Samsar. (`listings.json` reste dans le dépôt mais n'est plus lu
+par le site.)
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page publique (FR, bouton de langue FR / عربي avec RTL) |
-| `style.css` | Design du site public |
-| `app.js` | Charge `listings.json` (fetch), recherche, filtres ville/catégorie, formulaire WhatsApp |
-| `listings.json` | **LA source de données des annonces** (un tableau JSON, vide au départ) |
-| `admin.html` / `admin.js` / `admin.css` | Panneau d'administration : ajouter / modifier / supprimer les annonces sans code, via l'API GitHub |
-| `CNAME` | Nom de domaine personnalisé GitHub Pages : `samsarlkolchi.com` |
-| `.nojekyll` | Dit à GitHub Pages de servir les fichiers tels quels |
-| `images/` | (créé automatiquement) photos envoyées depuis le panneau d'administration |
+| `index.html` | Page publique (annonces, comment ça marche, Pro, dépôt) |
+| `style.css` | Styles du site public |
+| `config.js` | URL Supabase + clé anon public (à remplir, voir ci-dessus) |
+| `app.js` | Annonces Supabase, filtres, FR/AR, formulaire de dépôt + photo |
+| `admin.html` / `admin.js` / `admin.css` | Validation des annonces (lien magique) |
+| `listings.json` | Ancien fichier v2, plus utilisé |
+| `CNAME` | `samsarlkolchi.com` pour GitHub Pages |
+| `.nojekyll` | GitHub Pages sert les fichiers tels quels |
 
-> L'ancien fichier `listings.js` a été supprimé : il ne reste qu'**une seule
-> source de vérité**, `listings.json`.
+## Publication
 
----
-
-## 1. Mettre le site en ligne sur GitHub Pages
-
-1. Sur GitHub, avec le compte **artizana-maroc**, crée un nouveau dépôt :
-   - Nom : **`samsarlkolchi`**
-   - Visibilité : **Public** (obligatoire pour GitHub Pages gratuit)
-   - Ne coche rien d'autre (pas de README automatique).
-2. Envoie tous les fichiers de ce dossier dans le dépôt (branche `main`,
-   à la racine) : `index.html`, `style.css`, `app.js`, `listings.json`,
-   `admin.html`, `admin.js`, `admin.css`, `CNAME`, `.nojekyll`, `README.md`.
-   (Sur github.com : « uploading an existing file » ; ou décompresse
-   `samsar_site.zip` et envoie tout son contenu.)
-3. Dans le dépôt : **Settings → Pages** :
-   - Source : **Deploy from a branch**
-   - Branch : **`main`**, dossier **`/ (root)`** → Save.
-4. GitHub Pages construit le site (1 à 2 minutes). L'adresse temporaire
-   est `https://artizana-maroc.github.io/samsarlkolchi/` ; le domaine
-   personnalisé prend le relais dès que le DNS ci-dessous est prêt
-   (le fichier `CNAME` est déjà dans le dépôt).
-
-## 2. Brancher samsarlkolchi.com (Namecheap → GitHub Pages)
-
-Dans Namecheap → domaine `samsarlkolchi.com` → **Advanced DNS** :
-supprime les anciens records de parking / redirection, puis ajoute :
-
-| Type  | Host | Value                   |
-|-------|------|-------------------------|
-| A     | @    | 185.199.108.153         |
-| A     | @    | 185.199.109.153         |
-| A     | @    | 185.199.110.153         |
-| A     | @    | 185.199.111.153         |
-| CNAME | www  | artizana-maroc.github.io |
-
-Ensuite, dans GitHub → dépôt → **Settings → Pages** :
-- le champ « Custom domain » doit indiquer `samsarlkolchi.com` (il vient
-  du fichier `CNAME`),
-- attends que la vérification DNS passe, puis coche
-  **« Enforce HTTPS »** dès qu'elle devient disponible (certificat gratuit,
-  peut prendre un peu de temps).
-
-Propagation DNS : de quelques minutes à quelques heures.
-
-## 3. Créer le jeton GitHub pour l'administration (une seule fois)
-
-Le panneau `/admin.html` modifie les annonces grâce à un **jeton d'accès
-personnel fine-grained**, limité à ce seul dépôt :
-
-1. GitHub → photo de profil → **Settings** → **Developer settings**
-   (tout en bas du menu de gauche).
-2. **Personal access tokens → Fine-grained tokens → Generate new token**.
-3. Nom : par exemple « Samsar Admin ». Date d'expiration : choisis-en une
-   (90 jours, par exemple) — il faudra refaire un jeton quand il expire.
-4. **Resource owner** : `artizana-maroc`.
-5. **Repository access** : **Only select repositories** → choisis
-   **`samsarlkolchi`** (uniquement celui-là).
-6. **Permissions → Repository permissions → Contents : Read and write**
-   (c'est la seule permission nécessaire).
-7. **Generate token** et copie le jeton tout de suite (il ne sera plus
-   jamais réaffiché).
-
-## 4. Gérer les annonces dans le panneau d'administration
-
-1. Ouvre **https://samsarlkolchi.com/admin.html** (lien « Administration »
-   en bas du site).
-2. Connexion : propriétaire `artizana-maroc`, dépôt `samsarlkolchi`,
-   branche `main`, et colle ton jeton. Clique **« Se connecter »** :
-   les annonces actuelles se chargent depuis GitHub.
-3. **Ajouter** : remplis le formulaire → « Ajouter l'annonce à la liste ».
-   **Modifier** : bouton « Modifier » sur une ligne du tableau.
-   **Supprimer** : bouton « Supprimer » (confirmation demandée).
-   Photo : colle l'URL d'une image, **ou** envoie une photo depuis ton
-   appareil — elle part dans le dossier `images/` du dépôt et son adresse
-   se remplit toute seule.
-4. Quand ta liste est prête, clique **« Enregistrer sur le site »** :
-   les annonces sont écrites dans `listings.json` sur GitHub, et
-   **le site se met à jour dans 1 à 2 minutes** (GitHub Pages).
-5. Si un message parle d'un **conflit de version**, clique
-   « Recharger les données », refais ta modification, puis enregistre
-   à nouveau. Rien n'est écrasé automatiquement.
-
-### Sécurité du panneau
-
-- La page `admin.html` est publique, mais **inutilisable sans ton jeton** :
-  sans lui, impossible de lire ou d'écrire dans le dépôt.
-- Le jeton est enregistré **uniquement dans le navigateur de ton appareil**
-  (localStorage). Il n'est **jamais** dans un fichier du site ou du dépôt.
-  Ne le colle jamais dans un fichier, un message ou un commit.
-- Le bouton « Effacer le jeton de cet appareil » le supprime du navigateur.
-- Ne te connecte pas depuis un ordinateur partagé.
-
-## 5. Méthode manuelle (sans le panneau)
-
-Ouvre `listings.json` dans GitHub et modifie le tableau directement.
-Chaque annonce est un objet :
-
-```json
-{
-  "category": "immobilier",
-  "title": "Appartement 2 chambres au centre",
-  "city": "Rissani",
-  "price": "2 500 DH / mois",
-  "description": "Description courte et honnête.",
-  "whatsapp": "2126XXXXXXXX",
-  "photo": ""
-}
-```
-
-- `category` : `"immobilier"`, `"voitures"` ou `"services"`
-- `city` : `"Rissani"`, `"Merzouga"` ou `"Erfoud"`
-- `price` : texte libre, ex. « 450 000 DH » ou « Sur devis »
-- `whatsapp` : **vrai** numéro du vendeur, format international sans `+`
-- `photo` : URL d'une photo (`https://…`), chemin `images/…`, ou `""`
-
-> Règle absolue : jamais de numéro fictif, jamais de prix inventé.
-> Les annonces d'exemple du prototype utilisaient des numéros fictifs —
-> elles ne doivent JAMAIS être publiées ici.
-
-## Formulaire public « Déposer une annonce »
-
-Sur la page d'accueil, le formulaire n'enregistre rien sur le site :
-à l'envoi, il ouvre WhatsApp avec un message pré-écrit envoyé au numéro
-plateforme **+212 708 960 628**. Emma valide l'annonce reçue, puis
-l'ajoute via le panneau d'administration (section 4).
-
-## Ce qu'Emma doit encore fournir
-
-- Les **10 premières annonces réelles** (objectif : 5 immobilier,
-  3 voitures, 2 services) — pour chacune : photos, prix, ville et
-  le vrai numéro WhatsApp du vendeur/artisan.
+Dépôt GitHub `artizana-maroc/samsarlkolchi`, branche `main`, racine.
+DNS Namecheap déjà en place (A `@` → 185.199.108–111.153,
+CNAME `www` → `artizana-maroc.github.io`). Après un envoi de fichiers,
+le site se met à jour dans 1 à 2 minutes.
