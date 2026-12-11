@@ -1,7 +1,7 @@
 # Samsar Lekolchi — samsarlkolchi.com (v3)
 
-Site public de Samsar Lekolchi (سمسار لكلشي) : immobilier, voitures et
-services **partout au Maroc** (décision d'Emma, 2026-12-11 : « سمسار الكلشي
+Site public de Samsar Lekolchi (سمسار لكلشي) : immobilier, voitures,
+services, emploi… **tout, partout au Maroc** (décision d'Emma, 2026-12-11 : « سمسار الكلشي
 c'est dans tout le Maroc » — pas seulement Rissani/Merzouga/Erfoud, qui
 restent de simples villes d'exemple dans les suggestions). Le champ ville
 du formulaire est libre (avec suggestions), et le filtre ville du site
@@ -21,7 +21,11 @@ de l'offre Pro et les boutons de contact de chaque annonce restent).
 
 - **Backend : Supabase (gratuit)**, projet `samsarlkolchi`.
   - Table `public.listings` : `id`, `created_at`, `category`
-    (`immobilier` / `voitures` / `services`), `city`, `title`, `price`,
+    (texte libre ; catégories du site : `immobilier`, `voitures`,
+    `services`, `emploi`, `electronique`, `maison`, `mariage`,
+    `animaux`, `agriculture`, `mode`, `autre` — décision d'Emma,
+    2026-12-11 : « سمسار لكلشي » = tout doit être dedans),
+    `city`, `title`, `price`,
     `description`, `whatsapp`, `photo_url`, `status`
     (`pending` / `approved` / `rejected`, défaut `pending`), `featured`.
   - Règles de sécurité (RLS) :

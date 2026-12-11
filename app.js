@@ -34,9 +34,9 @@ const I18N = {
     nav_listings:"Annonces", nav_how:"Comment ça marche", nav_pro:"Pro", nav_post:"Déposer une annonce",
     hero_eyebrow:"Partout au Maroc",
     hero_title:"Samsar Lekolchi — tout, en un seul endroit",
-    hero_sub:"Immobilier, voitures et services partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.",
+    hero_sub:"Immobilier, voitures, services, emploi… tout, partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.",
     hero_cta_browse:"Voir les annonces", hero_cta_post:"Déposer gratuitement",
-    cat_all:"Tout", cat_immobilier:"Immobilier", cat_voitures:"Voitures", cat_services:"Services",
+    cat_all:"Tout", cat_immobilier:"Immobilier", cat_voitures:"Voitures", cat_services:"Services", cat_emploi:"Emploi", cat_electronique:"Électronique & Téléphones", cat_maison:"Meubles & Maison", cat_mariage:"Mariage & Fêtes", cat_animaux:"Animaux", cat_agriculture:"Agriculture", cat_mode:"Vêtements & Mode", cat_autre:"Autre",
     listings_title:"Les annonces", search_ph:"Rechercher… (ex. appartement, voiture, plombier)", city_all:"Toutes les villes",
     empty_title:"Les premières annonces arrivent",
     empty_text:"La plateforme ouvre partout au Maroc. Sois parmi les premiers : dépose la tienne gratuitement, les clients te contactent directement sur WhatsApp.",
@@ -55,14 +55,14 @@ const I18N = {
     form_title:"Déposer une annonce — gratuit",
     form_intro:"Remplis ce formulaire et ajoute une photo : ton annonce apparaîtra sur le site après validation.",
     f_cat:"Catégorie", f_city:"Ville", f_city_ph:"Ex. Casablanca, Agadir, Rissani…", f_title:"Titre de l'annonce", f_price:"Prix", f_phone:"Ton numéro WhatsApp", f_desc:"Description",
-    f_photo:"Photo du bien / de la voiture / du service",
+    f_photo:"Photo de ton annonce",
     f_photo_help:"Ajoute une photo claire — les annonces avec photo se vendent beaucoup plus vite. (5 Mo maximum)",
     f_submit:"Envoyer mon annonce",
     f_sending:"Envoi de ton annonce…",
     f_success:"Annonce reçue ! Elle apparaîtra sur le site après validation.",
     f_error:"L'envoi a échoué. Réessaie dans un moment, ou contacte-nous sur WhatsApp.",
     f_photo_too_big:"Photo trop lourde (plus de 5 Mo). Choisis une photo plus légère.",
-    footer_line:"Immobilier, voitures et services partout au Maroc.",
+    footer_line:"Immobilier, voitures, services, emploi… tout, partout au Maroc.",
     footer_small:"Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.",
     lang_btn:"عربي"
   },
@@ -70,9 +70,9 @@ const I18N = {
     nav_listings:"الإعلانات", nav_how:"كيفاش كتخدم", nav_pro:"برو", nav_post:"حط إعلان",
     hero_eyebrow:"في جميع أنحاء المغرب",
     hero_title:"سمسار لكلشي — كلشي فبلاصة وحدة",
-    hero_sub:"العقار، الطوموبيلات والخدمات في جميع أنحاء المغرب. كتلقى، وكتواصل مباشرة فواتساب — بلا وسطاء مخفيين.",
+    hero_sub:"العقارات، السيارات، الخدمات، الشغل… كلشي، في جميع أنحاء المغرب. كتلقى، وكتواصل مباشرة فواتساب — بلا وسطاء مخفيين.",
     hero_cta_browse:"شوف الإعلانات", hero_cta_post:"حط إعلانك فابور",
-    cat_all:"كلشي", cat_immobilier:"العقار", cat_voitures:"الطوموبيلات", cat_services:"الخدمات",
+    cat_all:"كلشي", cat_immobilier:"العقارات", cat_voitures:"السيارات", cat_services:"الخدمات", cat_emploi:"الشغل", cat_electronique:"الإلكترونيك والهواتف", cat_maison:"الأثاث والدار", cat_mariage:"العرس والحفلات", cat_animaux:"الحيوانات", cat_agriculture:"الفلاحة", cat_mode:"الملابس والموضة", cat_autre:"أخرى",
     listings_title:"الإعلانات", search_ph:"قلّب… (مثال: دار، طوموبيل، بلومبي)", city_all:"كل المدن",
     empty_title:"الإعلانات الأولى جاية فالطريق",
     empty_text:"المنصة كتفتح في جميع أنحاء المغرب. كون من الأوائل: حط إعلانك فابور، والكليان يتواصل معاك مباشرة فواتساب.",
@@ -91,19 +91,31 @@ const I18N = {
     form_title:"حط إعلان — فابور",
     form_intro:"عمّر هاد الاستمارة وزيد تصويرة: إعلانك غادي يبان فالموقع بعد المصادقة عليه.",
     f_cat:"الصنف", f_city:"المدينة", f_city_ph:"مثال: الدار البيضاء، أكادير، الريصاني…", f_title:"عنوان الإعلان", f_price:"الثمن", f_phone:"رقم واتساب ديالك", f_desc:"الوصف",
-    f_photo:"تصويرة العقار / الطوموبيل / الخدمة",
+    f_photo:"تصويرة الإعلان ديالك",
     f_photo_help:"زيد تصويرة واضحة — الإعلانات بالتصاور كيتباعو بسرعة. (5 ميغا كحد أقصى)",
     f_submit:"صيفط إعلاني",
     f_sending:"كنصيفطو إعلانك…",
     f_success:"توصلنا بإعلانك! غادي يبان فالموقع بعد المصادقة عليه.",
     f_error:"وقع مشكل فالإرسال. عاود المحاولة، ولا تواصل معانا فواتساب.",
     f_photo_too_big:"التصويرة ثقيلة بزاف (كثر من 5 ميغا). اختار تصويرة أخف.",
-    footer_line:"العقار، الطوموبيلات والخدمات في جميع أنحاء المغرب.",
+    footer_line:"العقارات، السيارات، الخدمات، الشغل… كلشي، في جميع أنحاء المغرب.",
     footer_small:"تواصل مباشرة فواتساب فكل إعلان. عمولة السمسار محمية.",
     lang_btn:"Français"
   }
 };
-const CAT_LABEL = { immobilier:{fr:"Immobilier",ar:"العقار"}, voitures:{fr:"Voitures",ar:"الطوموبيلات"}, services:{fr:"Services",ar:"الخدمات"} };
+const CAT_LABEL = {
+  immobilier:{fr:"Immobilier",ar:"العقارات"},
+  voitures:{fr:"Voitures",ar:"السيارات"},
+  services:{fr:"Services",ar:"الخدمات"},
+  emploi:{fr:"Emploi",ar:"الشغل"},
+  electronique:{fr:"Électronique & Téléphones",ar:"الإلكترونيك والهواتف"},
+  maison:{fr:"Meubles & Maison",ar:"الأثاث والدار"},
+  mariage:{fr:"Mariage & Fêtes",ar:"العرس والحفلات"},
+  animaux:{fr:"Animaux",ar:"الحيوانات"},
+  agriculture:{fr:"Agriculture",ar:"الفلاحة"},
+  mode:{fr:"Vêtements & Mode",ar:"الملابس والموضة"},
+  autre:{fr:"Autre",ar:"أخرى"}
+};
 let lang = "fr", activeCat = "all";
 
 function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k; }
@@ -147,7 +159,7 @@ function matches(l){
   const city = document.getElementById("cityFilter").value;
   if (activeCat !== "all" && l.category !== activeCat) return false;
   if (city !== "all" && String(l.city||"").trim().toLowerCase() !== city.trim().toLowerCase()) return false;
-  if (q && !(l.title+" "+(l.description||"")+" "+l.city+" "+(CAT_LABEL[l.category]?.fr||"")).toLowerCase().includes(q)) return false;
+  if (q && !(l.title+" "+(l.description||"")+" "+l.city+" "+(CAT_LABEL[l.category]?.fr||"")+" "+(CAT_LABEL[l.category]?.ar||"")+" "+(l.category||"")).toLowerCase().includes(q)) return false;
   return true;
 }
 

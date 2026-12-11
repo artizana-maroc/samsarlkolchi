@@ -9,7 +9,19 @@
 const ADMIN_REDIRECT = "https://samsarlkolchi.com/admin.html";
 const SESSION_KEY = "samsar_admin_session";
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
-const CAT_LABEL = { immobilier: "Immobilier", voitures: "Voitures", services: "Services" };
+const CAT_LABEL = {
+  immobilier: "Immobilier",
+  voitures: "Voitures",
+  services: "Services",
+  emploi: "Emploi",
+  electronique: "Électronique & Téléphones",
+  maison: "Meubles & Maison",
+  mariage: "Mariage & Fêtes",
+  animaux: "Animaux",
+  agriculture: "Agriculture",
+  mode: "Vêtements & Mode",
+  autre: "Autre"
+};
 
 const SUPABASE_READY =
   typeof SUPABASE_URL === "string" &&
