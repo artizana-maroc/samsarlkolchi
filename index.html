@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<header class="site-header" id="siteHeader">
   <a class="brand" href="#top" aria-label="Samsar Lekolchi">
     <span class="brand-mark">س</span>
     <span class="brand-text">Samsar <strong>Lekolchi</strong><small>samsarlkolchi.com</small></span>
@@ -40,10 +41,15 @@
 <main id="top">
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-hidden="true" tabindex="-1">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="hero-logo" aria-hidden="true">س</span>
       <p class="hero-eyebrow"><span class="rule"></span><span data-i18n="hero_eyebrow">Partout au Maroc</span><span class="rule"></span></p>
       <h1><span class="hero-ar">سمسار لكلشي</span><span class="hero-tagline" data-i18n="hero_tagline">Tout se vend. Partout au Maroc.</span></h1>
+      <p class="gold-ornament" aria-hidden="true"><span></span>✦<span></span></p>
       <p class="hero-sub" data-i18n="hero_sub">Immobilier, voitures, services, emploi… tout, partout au Maroc. Tu trouves, tu contactes directement sur WhatsApp — sans intermédiaire caché.</p>
       <form class="hero-search" id="heroSearchForm" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -69,6 +75,12 @@
       </div>
     </div>
   </section>
+
+  <div class="gold-marquee" dir="ltr" aria-hidden="true">
+    <div class="marquee-track">
+      <span>دار ✦ طوموبيل ✦ تلفون ✦ أثاث ✦ قفطان ✦ خروف ✦ خدمة ✦ عقار ✦&nbsp;</span><span>دار ✦ طوموبيل ✦ تلفون ✦ أثاث ✦ قفطان ✦ خروف ✦ خدمة ✦ عقار ✦&nbsp;</span>
+    </div>
+  </div>
 
   <section class="trust-band" aria-label="Nos engagements">
     <div class="trust-inner">
@@ -181,6 +193,27 @@
     </div>
   </section>
 
+  <section id="experience" class="section section-exp">
+    <div class="exp-layout">
+      <div class="exp-copy reveal">
+        <p class="eyebrow" data-i18n="exp_eyebrow">L'expérience Samsar</p>
+        <h2 data-i18n="exp_title">Le souk du Maroc, élevé au rang d'art</h2>
+        <p class="section-sub" data-i18n="exp_sub">La confiance du samsar d'hier, la puissance du digital d'aujourd'hui — une plateforme pensée comme une maison de luxe, au service de tout le Maroc.</p>
+        <ul class="exp-points">
+          <li><strong data-i18n="exp1_t">Une seule adresse pour tout</strong><span data-i18n="exp1_p">Immobilier, voitures, services, emploi et bien plus — onze univers réunis sous un même toit doré.</span></li>
+          <li><strong data-i18n="exp2_t">La parole donnée, protégée</strong><span data-i18n="exp2_p">Chaque client amené par un samsar est enregistré : sa commission est tracée et respectée.</span></li>
+          <li><strong data-i18n="exp3_t">Le contact, sans détour</strong><span data-i18n="exp3_p">Un bouton WhatsApp sur chaque annonce : tu parles directement au vendeur, où que tu sois au Maroc.</span></li>
+        </ul>
+        <a class="btn btn-gold" href="#deposer" data-i18n="hero_cta_post">Déposer gratuitement</a>
+      </div>
+      <div class="exp-collage reveal" aria-hidden="true">
+        <figure class="exp-img exp-img-main"><img src="assets/hero2.jpg" alt="" loading="lazy"></figure>
+        <figure class="exp-img exp-img-small"><img src="assets/merchant.jpg" alt="" loading="lazy"></figure>
+        <span class="exp-seal">س</span>
+      </div>
+    </div>
+  </section>
+
   <section id="pro" class="section section-pro">
     <div class="pro-card reveal">
       <div class="pro-bg" aria-hidden="true"></div>
@@ -196,6 +229,20 @@
         </ul>
         <a class="btn btn-gold btn-large" id="proWhatsapp" href="#" target="_blank" rel="noopener" data-i18n="pro_cta">Je veux l'offre Pro sur WhatsApp</a>
       </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-faq">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="faq_eyebrow">Questions fréquentes</p>
+      <h2 data-i18n="faq_title">Tout ce qu'il faut savoir</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item"><summary><span data-i18n="faq1_q">Déposer une annonce, c'est vraiment gratuit ?</span><span class="faq-x" aria-hidden="true">+</span></summary><p data-i18n="faq1_a">Oui, déposer une annonce est gratuit : tu remplis le formulaire, tu ajoutes ta photo, et ton annonce est publiée après validation. L'offre Pro à 199 DH/mois est optionnelle, pour les professionnels qui veulent plus de visibilité.</p></details>
+      <details class="faq-item"><summary><span data-i18n="faq2_q">Pourquoi mon annonce n'apparaît pas tout de suite ?</span><span class="faq-x" aria-hidden="true">+</span></summary><p data-i18n="faq2_a">Chaque annonce est vérifiée par la plateforme avant publication. C'est ce qui protège les acheteurs — et la réputation des vendeurs sérieux. Dès qu'elle est validée, elle apparaît sur le site.</p></details>
+      <details class="faq-item"><summary><span data-i18n="faq3_q">Comment la commission du samsar est-elle protégée ?</span><span class="faq-x" aria-hidden="true">+</span></summary><p data-i18n="faq3_a">Le samsar qui amène un client le déclare : la plateforme enregistre que ce client vient de lui. Si l'affaire se conclut, sa commission est due et prouvée — fini les clients « oubliés ».</p></details>
+      <details class="faq-item"><summary><span data-i18n="faq4_q">C'est pour quelles villes ?</span><span class="faq-x" aria-hidden="true">+</span></summary><p data-i18n="faq4_a">Pour tout le Maroc, de Tanger à Dakhla. Tu écris simplement ta ville dans le formulaire, et les acheteurs peuvent filtrer les annonces par ville.</p></details>
+      <details class="faq-item"><summary><span data-i18n="faq5_q">Comment je contacte un vendeur ?</span><span class="faq-x" aria-hidden="true">+</span></summary><p data-i18n="faq5_a">Chaque annonce a son bouton WhatsApp : un clic et tu parles directement au vendeur ou à l'artisan, sans intermédiaire caché.</p></details>
     </div>
   </section>
 

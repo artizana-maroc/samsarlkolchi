@@ -1,4 +1,4 @@
-/* Samsar Lekolchi — app.js (v4 premium — same Supabase logic as v3)
+/* Samsar Lekolchi — app.js (v5 ultra premium — same Supabase logic as v3)
    - Loads APPROVED listings from Supabase REST (see config.js).
      Empty / unreachable = honest empty state.
    - Search + city + category filters
@@ -76,6 +76,17 @@ const I18N = {
     f_photo_too_big:"Photo trop lourde (plus de 5 Mo). Choisis une photo plus légère.",
     footer_line:"Immobilier, voitures, services, emploi… tout, partout au Maroc.",
     footer_small:"Contact direct par WhatsApp sur chaque annonce. Commission du samsar protégée.",
+    exp_eyebrow:"L'expérience Samsar", exp_title:"Le souk du Maroc, élevé au rang d'art",
+    exp_sub:"La confiance du samsar d'hier, la puissance du digital d'aujourd'hui — une plateforme pensée comme une maison de luxe, au service de tout le Maroc.",
+    exp1_t:"Une seule adresse pour tout", exp1_p:"Immobilier, voitures, services, emploi et bien plus — onze univers réunis sous un même toit doré.",
+    exp2_t:"La parole donnée, protégée", exp2_p:"Chaque client amené par un samsar est enregistré : sa commission est tracée et respectée.",
+    exp3_t:"Le contact, sans détour", exp3_p:"Un bouton WhatsApp sur chaque annonce : tu parles directement au vendeur, où que tu sois au Maroc.",
+    faq_eyebrow:"Questions fréquentes", faq_title:"Tout ce qu'il faut savoir",
+    faq1_q:"Déposer une annonce, c'est vraiment gratuit ?", faq1_a:"Oui, déposer une annonce est gratuit : tu remplis le formulaire, tu ajoutes ta photo, et ton annonce est publiée après validation. L'offre Pro à 199 DH/mois est optionnelle, pour les professionnels qui veulent plus de visibilité.",
+    faq2_q:"Pourquoi mon annonce n'apparaît pas tout de suite ?", faq2_a:"Chaque annonce est vérifiée par la plateforme avant publication. C'est ce qui protège les acheteurs — et la réputation des vendeurs sérieux. Dès qu'elle est validée, elle apparaît sur le site.",
+    faq3_q:"Comment la commission du samsar est-elle protégée ?", faq3_a:"Le samsar qui amène un client le déclare : la plateforme enregistre que ce client vient de lui. Si l'affaire se conclut, sa commission est due et prouvée — fini les clients « oubliés ».",
+    faq4_q:"C'est pour quelles villes ?", faq4_a:"Pour tout le Maroc, de Tanger à Dakhla. Tu écris simplement ta ville dans le formulaire, et les acheteurs peuvent filtrer les annonces par ville.",
+    faq5_q:"Comment je contacte un vendeur ?", faq5_a:"Chaque annonce a son bouton WhatsApp : un clic et tu parles directement au vendeur ou à l'artisan, sans intermédiaire caché.",
     lang_btn:"عربي"
   },
   ar: {
@@ -123,6 +134,17 @@ const I18N = {
     f_photo_too_big:"التصويرة ثقيلة بزاف (كثر من 5 ميغا). اختار تصويرة أخف.",
     footer_line:"العقارات، السيارات، الخدمات، الشغل… كلشي، في جميع أنحاء المغرب.",
     footer_small:"تواصل مباشرة فواتساب فكل إعلان. عمولة السمسار محمية.",
+    exp_eyebrow:"تجربة السمسار", exp_title:"سوق المغرب، في أبهى صورة",
+    exp_sub:"ثقة سمسار البارح وقوة الديجيتال ديال اليوم — منصة مصممة بحال دار فاخرة، في خدمة المغرب كامل.",
+    exp1_t:"عنوان واحد لكلشي", exp1_p:"العقارات، السيارات، الخدمات، الشغل وبزاف آخر — حداشر عالم مجموعين تحت سقف ذهبي واحد.",
+    exp2_t:"الكلمة محمية", exp2_p:"كل كليان جابو سمسار كيتسجل: العمولة ديالو متبعة ومحترمة.",
+    exp3_t:"التواصل بلا لف ودوران", exp3_p:"زر واتساب فكل إعلان: كتهضر مباشرة مع البائع، فين ما كنتي فالمغرب.",
+    faq_eyebrow:"أسئلة شائعة", faq_title:"كلشي اللي خاصك تعرف",
+    faq1_q:"واش تحط إعلان فابور بصح؟", faq1_a:"إيه، تحط إعلان فابور: كتعمّر الاستمارة، كتزيد تصويرتك، وإعلانك كيتـنشر بعد المصادقة. عرض برو بـ199 درهم فالشهر اختياري، للمحترفين اللي بغاو يبانو كثر.",
+    faq2_q:"علاش إعلاني ما كيبانش مباشرة؟", faq2_a:"كل إعلان كيتراجع من طرف المنصة قبل النشر. هادا اللي كيحمي المشترين — وسمعة البائعين الجديين. غير كيتصادق عليه، كيبان فالموقع.",
+    faq3_q:"كيفاش عمولة السمسار محمية؟", faq3_a:"السمسار اللي جاب كليان كيصرّح بيه: المنصة كتسجل بلي هاد الكليان جا من عندو. إلا تسدات الصفقة، العمولة ديالو واجبة ومثبتة.",
+    faq4_q:"لأي مدن هاد المنصة؟", faq4_a:"للمغرب كامل، من طنجة للداخلة. كتكتب غير مدينتك فالاستمارة، والمشترين يقدرو يقلبو الإعلانات بالمدينة.",
+    faq5_q:"كيفاش نتواصل مع البائع؟", faq5_a:"كل إعلان عندو زر واتساب: كليك واحد وكتهضر مباشرة مع البائع ولا الحرفي، بلا وسطاء مخفيين.",
     lang_btn:"Français"
   }
 };
@@ -381,6 +403,44 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
 }
+
+/* ---------- v5 ultra premium: header, progress, hero video, FAQ ---------- */
+(function(){
+  var header=document.getElementById("siteHeader");
+  var bar=document.getElementById("scrollProgress");
+  var heroInner=document.querySelector(".hero-inner");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(header)header.classList.toggle("scrolled",y>40);
+    if(bar){var max=document.documentElement.scrollHeight-window.innerHeight;
+      bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";}
+    if(heroInner&&!reduce&&y<window.innerHeight){
+      heroInner.style.transform="translateY("+(y*0.18)+"px)";
+      heroInner.style.opacity=String(Math.max(0.25,1-y/(window.innerHeight*1.1)));
+    }
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  var video=document.getElementById("heroVideo");
+  if(video){
+    if(reduce){video.removeAttribute("autoplay");video.pause();}
+    else if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){es.forEach(function(en){
+        if(en.isIntersecting){var p=video.play();if(p&&p.catch)p.catch(function(){});}
+        else video.pause();
+      });},{threshold:0.08}).observe(video);
+    }
+  }
+  document.querySelectorAll(".faq-item").forEach(function(d){
+    d.addEventListener("toggle",function(){
+      if(d.open)document.querySelectorAll(".faq-item[open]").forEach(function(o){if(o!==d)o.open=false;});
+    });
+  });
+  /* staggered reveal */
+  document.querySelectorAll(".cat-grid .reveal,.trust-inner .reveal,.steps .reveal").forEach(function(el,i){
+    el.style.transitionDelay=((i%6)*70)+"ms";
+  });
+})();
 
 applyLang();
 loadListings();
