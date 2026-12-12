@@ -1,0 +1,20 @@
+{
+  "name": "Samsar Lekolchi — سمسار لكلشي",
+  "short_name": "Samsar Lekolchi",
+  "description": "Tout se vend. Partout au Maroc.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06231b",
+  "theme_color": "#06231b",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

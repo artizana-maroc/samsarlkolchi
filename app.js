@@ -1,4 +1,4 @@
-/* Samsar Lekolchi — app.js (v5 ultra premium — same Supabase logic as v3)
+/* Samsar Lekolchi — app.js (v6 ultra premium plus — same Supabase logic as v3)
    - Loads APPROVED listings from Supabase REST (see config.js).
      Empty / unreachable = honest empty state.
    - Search + city + category filters
@@ -87,6 +87,9 @@ const I18N = {
     faq3_q:"Comment la commission du samsar est-elle protégée ?", faq3_a:"Le samsar qui amène un client le déclare : la plateforme enregistre que ce client vient de lui. Si l'affaire se conclut, sa commission est due et prouvée — fini les clients « oubliés ».",
     faq4_q:"C'est pour quelles villes ?", faq4_a:"Pour tout le Maroc, de Tanger à Dakhla. Tu écris simplement ta ville dans le formulaire, et les acheteurs peuvent filtrer les annonces par ville.",
     faq5_q:"Comment je contacte un vendeur ?", faq5_a:"Chaque annonce a son bouton WhatsApp : un clic et tu parles directement au vendeur ou à l'artisan, sans intermédiaire caché.",
+    cities_eyebrow:"De Tanger à Dakhla", cities_title:"Partout au Maroc",
+    cities_sub:"Choisis ta ville et découvre les annonces près de chez toi — ou dépose la tienne, où que tu sois.",
+    footer_q_t:"Une question ? Écris-nous", footer_q_p:"On te répond directement sur WhatsApp.", footer_q_cta:"Écrire sur WhatsApp",
     lang_btn:"عربي"
   },
   ar: {
@@ -145,6 +148,9 @@ const I18N = {
     faq3_q:"كيفاش عمولة السمسار محمية؟", faq3_a:"السمسار اللي جاب كليان كيصرّح بيه: المنصة كتسجل بلي هاد الكليان جا من عندو. إلا تسدات الصفقة، العمولة ديالو واجبة ومثبتة.",
     faq4_q:"لأي مدن هاد المنصة؟", faq4_a:"للمغرب كامل، من طنجة للداخلة. كتكتب غير مدينتك فالاستمارة، والمشترين يقدرو يقلبو الإعلانات بالمدينة.",
     faq5_q:"كيفاش نتواصل مع البائع؟", faq5_a:"كل إعلان عندو زر واتساب: كليك واحد وكتهضر مباشرة مع البائع ولا الحرفي، بلا وسطاء مخفيين.",
+    cities_eyebrow:"من طنجة للداخلة", cities_title:"في المغرب كامل",
+    cities_sub:"اختار مدينتك وشوف الإعلانات القريبة منك — ولا حط إعلانك، فين ما كنتي.",
+    footer_q_t:"عندك سؤال؟ كتب لينا", footer_q_p:"كنجاوبوك مباشرة فواتساب.", footer_q_cta:"كتب فواتساب",
     lang_btn:"Français"
   }
 };
@@ -171,6 +177,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.getElementById("langToggle").textContent = t("lang_btn");
+  document.querySelectorAll("[data-city-name]").forEach(el=>{ el.textContent = lang==="ar" ? el.dataset.ar : el.dataset.fr; });
   buildCityFilter();
   render();
 }
@@ -196,7 +203,10 @@ function buildCityFilter(){
     o.value = c; o.textContent = c;
     sel.appendChild(o);
   });
-  sel.value = cities.some(c=>c.toLowerCase()===current.toLowerCase()) ? current : "all";
+  if (current !== "all" && !cities.some(c=>c.toLowerCase()===current.toLowerCase())) {
+    const o = document.createElement("option"); o.value = current; o.textContent = current; sel.appendChild(o);
+  }
+  sel.value = current;
 }
 
 function matches(l){
@@ -216,12 +226,12 @@ function render(){
   const grid = document.getElementById("listingsGrid");
   const empty = document.getElementById("emptyState");
   const items = LISTINGS.filter(matches);
-  grid.innerHTML = items.map(l=>{
+  grid.innerHTML = items.map((l,idx)=>{
     const wa = "https://wa.me/" + String(l.whatsapp||"").replace(/\D/g,"") +
       "?text=" + encodeURIComponent((lang==="ar"?"سلام! شفت الإعلان ديالك فسمسار لكلشي: ":"Bonjour ! J'ai vu votre annonce sur Samsar Lekolchi : ") + l.title);
     const photo = l.photo_url ? `<img src="${esc(l.photo_url)}" alt="" loading="lazy" onerror="this.remove()">` : "س";
     const badge = l.featured ? `<span class="featured-badge">★ ${t("featured")}</span>` : "";
-    return `<article class="card${l.featured ? " featured" : ""}">
+    return `<article class="card${l.featured ? " featured" : ""}" data-listing-idx="${idx}" tabindex="0" role="button" aria-label="${esc(l.title)}">
       <div class="card-photo">${badge}${photo}</div>
       <div class="card-body">
         <div class="card-meta"><span class="tag">${esc(CAT_LABEL[l.category]?.[lang]||l.category)}</span><span class="tag city">${esc(l.city)}</span></div>
@@ -440,6 +450,127 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".cat-grid .reveal,.trust-inner .reveal,.steps .reveal").forEach(function(el,i){
     el.style.transitionDelay=((i%6)*70)+"ms";
   });
+})();
+
+
+/* ---------- v6 ultra premium plus ---------- */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Preloader: remove fast, never block */
+  var pre = document.getElementById("preloader");
+  function killPre(){ if(pre && pre.parentNode) pre.parentNode.removeChild(pre); }
+  if (pre) { setTimeout(function(){ pre.classList.add("done"); setTimeout(killPre, 450); }, reduce ? 60 : 850); setTimeout(killPre, 1600); }
+
+  /* Gold dust particles in hero */
+  var canvas = document.getElementById("goldDust");
+  if (canvas && !reduce && canvas.getContext) {
+    var ctx = canvas.getContext("2d"), parts = [], raf = null, running = false;
+    function sizeCanvas(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(r.width)); canvas.height = Math.max(1, Math.floor(r.height));
+    }
+    function seed(){
+      var n = window.innerWidth < 760 ? 34 : 80; parts = [];
+      for (var i=0;i<n;i++) parts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2.1+0.6,s:Math.random()*0.35+0.12,ph:Math.random()*6.28});
+    }
+    function tick(t){
+      if (!running) return;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for (var i=0;i<parts.length;i++){ var p=parts[i];
+        p.y -= p.s; p.x += Math.sin(t/1400 + p.ph)*0.25;
+        if (p.y < -4){ p.y = canvas.height+4; p.x = Math.random()*canvas.width; }
+        var a = 0.35 + 0.4*Math.abs(Math.sin(t/900 + p.ph));
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+        ctx.fillStyle = "rgba(232,199,102,"+a.toFixed(3)+")"; ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(){ if(!running){ running=true; raf=requestAnimationFrame(tick);} }
+    function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
+    sizeCanvas(); seed();
+    window.addEventListener("resize", function(){ sizeCanvas(); seed(); }, {passive:true});
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(es){ es.forEach(function(en){ en.isIntersecting ? start() : stop(); }); },{threshold:0.05}).observe(canvas);
+    } else start();
+  }
+
+  /* City showcase: set filter + scroll to listings */
+  document.querySelectorAll("[data-city]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var city = btn.dataset.city, sel = document.getElementById("cityFilter");
+      if (!Array.from(sel.options).some(function(o){ return o.value.toLowerCase()===city.toLowerCase(); })) {
+        var o=document.createElement("option"); o.value=city; o.textContent=city; sel.appendChild(o);
+      }
+      sel.value = city; render();
+      document.getElementById("annonces").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+    });
+  });
+
+  /* Listing detail modal */
+  var modal = document.getElementById("listingModal");
+  var lastFocus = null;
+  function openModal(l){
+    if (!modal || !l) return;
+    lastFocus = document.activeElement;
+    var wa = "https://wa.me/" + String(l.whatsapp||"").replace(/\D/g,"") +
+      "?text=" + encodeURIComponent((lang==="ar"?"سلام! شفت الإعلان ديالك فسمسار لكلشي: ":"Bonjour ! J'ai vu votre annonce sur Samsar Lekolchi : ") + l.title);
+    document.getElementById("modalPhoto").innerHTML = l.photo_url
+      ? '<img src="'+esc(l.photo_url)+'" alt="" onerror="this.remove()">' : '<span class="modal-mark">س</span>';
+    document.getElementById("modalCat").textContent = (CAT_LABEL[l.category] && CAT_LABEL[l.category][lang]) || l.category || "";
+    document.getElementById("modalCity").textContent = l.city || "";
+    document.getElementById("modalTitle").textContent = l.title || "";
+    document.getElementById("modalPrice").textContent = l.price || "";
+    document.getElementById("modalDesc").textContent = l.description || "";
+    var waBtn = document.getElementById("modalWa");
+    waBtn.href = wa; waBtn.textContent = t("wa_contact");
+    modal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    var close = modal.querySelector(".modal-close"); if (close) close.focus();
+  }
+  function closeModal(){
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  var grid = document.getElementById("listingsGrid");
+  if (grid) {
+    grid.addEventListener("click", function(e){
+      if (e.target.closest("a")) return; /* WhatsApp button keeps its own action */
+      var card = e.target.closest("[data-listing-idx]"); if (!card) return;
+      openModal(LISTINGS.filter(matches)[Number(card.dataset.listingIdx)]);
+    });
+    grid.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest("[data-listing-idx]"); if (!card) return;
+      e.preventDefault(); openModal(LISTINGS.filter(matches)[Number(card.dataset.listingIdx)]);
+    });
+  }
+  if (modal) modal.querySelectorAll("[data-modal-close]").forEach(function(el){ el.addEventListener("click", closeModal); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+  window.__samsarOpenModal = openModal; /* test hook */
+
+  /* Back to top + header shrink */
+  var topBtn = document.getElementById("backTop"), header = document.getElementById("siteHeader");
+  function onScroll6(){
+    var y = window.scrollY || 0;
+    if (topBtn) topBtn.classList.toggle("show", y > 700);
+    if (header) header.classList.toggle("shrunk", y > 140);
+  }
+  window.addEventListener("scroll", onScroll6, {passive:true}); onScroll6();
+  if (topBtn) topBtn.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
+
+  /* Category card tilt (desktop pointer only) */
+  if (!reduce && window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".cat-card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left)/r.width - 0.5, y = (e.clientY - r.top)/r.height - 0.5;
+        card.style.transform = "perspective(700px) rotateX("+(-y*7)+"deg) rotateY("+(x*7)+"deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
 })();
 
 applyLang();

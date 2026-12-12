@@ -12,6 +12,12 @@
 <meta property="og:url" content="https://samsarlkolchi.com/">
 <meta property="og:image" content="https://samsarlkolchi.com/assets/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Samsar Lekolchi — سمسار لكلشي">
+<meta name="twitter:description" content="Tout se vend. Partout au Maroc. Immobilier, voitures, services, emploi… contact WhatsApp direct.">
+<meta name="twitter:image" content="https://samsarlkolchi.com/assets/hero.jpg">
+<meta property="og:image:alt" content="Samsar Lekolchi — سمسار لكلشي, tout, partout au Maroc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <meta name="theme-color" content="#06231b">
 <link rel="canonical" href="https://samsarlkolchi.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306231b' stroke='%23c9a227' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c766' font-family='serif'%3E%D8%B3%3C/text%3E%3C/svg%3E">
@@ -19,9 +25,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.jpg">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=60">
 </head>
 <body>
+<div id="preloader" class="preloader" aria-hidden="true">
+  <svg class="preloader-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><text x="60" y="78">س</text></svg>
+  <p class="preloader-name">سمسار لكلشي</p>
+</div>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 <header class="site-header" id="siteHeader">
   <a class="brand" href="#top" aria-label="Samsar Lekolchi">
@@ -45,6 +55,7 @@
       <source src="assets/hero.mp4" type="video/mp4">
     </video>
     <div class="hero-veil" aria-hidden="true"></div>
+    <canvas id="goldDust" class="gold-dust" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <span class="hero-logo" aria-hidden="true">س</span>
       <p class="hero-eyebrow"><span class="rule"></span><span data-i18n="hero_eyebrow">Partout au Maroc</span><span class="rule"></span></p>
@@ -125,6 +136,29 @@
     </div>
   </section>
 
+  <div class="zellige-divider" aria-hidden="true"><span>✦</span></div>
+  <section id="villes" class="section section-cities">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="cities_eyebrow">De Tanger à Dakhla</p>
+      <h2 data-i18n="cities_title">Partout au Maroc</h2>
+      <p class="section-sub" data-i18n="cities_sub">Choisis ta ville et découvre les annonces près de chez toi — ou dépose la tienne, où que tu sois.</p>
+    </div>
+    <div class="city-grid">
+      <button type="button" class="city-card reveal" data-city="Casablanca"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Casablanca" data-ar="الدار البيضاء">Casablanca</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Rabat"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Rabat" data-ar="الرباط">Rabat</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Marrakech"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Marrakech" data-ar="مراكش">Marrakech</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Agadir"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Agadir" data-ar="أكادير">Agadir</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Tanger"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Tanger" data-ar="طنجة">Tanger</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Fès"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Fès" data-ar="فاس">Fès</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Meknès"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Meknès" data-ar="مكناس">Meknès</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Oujda"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Oujda" data-ar="وجدة">Oujda</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Errachidia"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Errachidia" data-ar="الرشيدية">Errachidia</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Rissani"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Rissani" data-ar="الريصاني">Rissani</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Merzouga"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Merzouga" data-ar="مرزوكة">Merzouga</span><span class="city-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="city-card reveal" data-city="Dakhla"><span class="city-pin" aria-hidden="true">✦</span><span class="city-name" data-city-name data-fr="Dakhla" data-ar="الداخلة">Dakhla</span><span class="city-arrow" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
   <section id="annonces" class="section section-listings">
     <div class="section-head reveal">
       <p class="eyebrow" data-i18n="listings_eyebrow">Le souk, en ligne</p>
@@ -193,6 +227,7 @@
     </div>
   </section>
 
+  <div class="zellige-divider" aria-hidden="true"><span>✦</span></div>
   <section id="experience" class="section section-exp">
     <div class="exp-layout">
       <div class="exp-copy reveal">
@@ -232,6 +267,7 @@
     </div>
   </section>
 
+  <div class="zellige-divider" aria-hidden="true"><span>✦</span></div>
   <section id="faq" class="section section-faq">
     <div class="section-head reveal">
       <p class="eyebrow" data-i18n="faq_eyebrow">Questions fréquentes</p>
@@ -291,7 +327,26 @@
   </section>
 </main>
 
+<div id="listingModal" class="listing-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-modal-close></div>
+  <article class="modal-sheet">
+    <button type="button" class="modal-close" data-modal-close aria-label="Fermer">×</button>
+    <div class="modal-photo" id="modalPhoto"></div>
+    <div class="modal-body">
+      <div class="card-meta"><span class="tag" id="modalCat"></span><span class="tag city" id="modalCity"></span></div>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-price" id="modalPrice"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <a class="btn-wa modal-wa" id="modalWa" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </article>
+</div>
+
+<button type="button" id="backTop" class="back-top" aria-label="Retour en haut">↑</button>
+
 <footer class="site-footer">
+  <span class="footer-watermark" aria-hidden="true">س</span>
+  <div class="footer-wa-card reveal"><div><strong data-i18n="footer_q_t">Une question ? Écris-nous</strong><span data-i18n="footer_q_p">On te répond directement sur WhatsApp.</span></div><a class="btn btn-gold" href="https://wa.me/212708960628?text=Bonjour%20Samsar%20Lekolchi%20!%20J%27ai%20une%20question." target="_blank" rel="noopener" data-i18n="footer_q_cta">Écrire sur WhatsApp</a></div>
   <span class="footer-logo" aria-hidden="true">س</span>
   <p class="footer-brand">Samsar Lekolchi · <span class="footer-ar">سمسار لكلشي</span></p>
   <p class="footer-tagline" data-i18n="hero_tagline">Tout se vend. Partout au Maroc.</p>
@@ -312,7 +367,7 @@
   <span data-i18n="nav_post">Déposer une annonce</span>
 </a>
 
-<script src="config.js?v=52"></script>
-<script src="app.js?v=52"></script>
+<script src="config.js?v=60"></script>
+<script src="app.js?v=60"></script>
 </body>
 </html>
