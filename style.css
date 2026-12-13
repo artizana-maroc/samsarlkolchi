@@ -771,3 +771,6 @@ body.modal-open{overflow:hidden}
 .cat-card:hover{transform:translateY(-3px)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(201,162,39,.75);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.cat-card-cta{background:linear-gradient(155deg,#0a3d2c,#041f16)!important}
+.cat-card-cta .cat-name{color:#f3dfa0!important}
+.cat-card-cta .cat-ar{color:rgba(250,246,236,.9)!important}
