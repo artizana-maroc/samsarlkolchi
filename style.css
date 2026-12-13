@@ -759,3 +759,15 @@ body.modal-open{overflow:hidden}
   .modal-sheet{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* UI/UX Pro Max pass (Emma 2026-12-13) — marketplace classifieds:
+   neutral trust, price green, category chips, 44px targets, focus, reduced motion */
+.btn,.chip,.cat-card,.city-card{min-height:44px}
+.chip{display:inline-flex;align-items:center}
+.card-price{color:#0b7a4b;font-weight:800;letter-spacing:.01em}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px)}
+.cat-card{transition:transform .25s ease,border-color .25s ease}
+.cat-card:hover{transform:translateY(-3px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(201,162,39,.75);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
